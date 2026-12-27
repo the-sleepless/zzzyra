@@ -1,13 +1,14 @@
-Zzzyra 0.1.0 Beta
+Zzzyra 0.1.0 Beta 2
 
-First public version, for testing. **This ISO has not been installed in any machine yet** (earlier builds were tested in virtual machines, none on real hardware): use a computer or disk with nothing important on it and expect problems.
+An update of Lume for testing. Installed systems get it with `zzzyra-update`; sign out afterwards.
 
-Download `zzzyra-*.iso` below, check it with `sha256sum -c zzzyra-*.iso.sha256`, write it to a USB stick and boot from it. The other files are used by `zzzyra-update`.
+The ISO attached here is the same as in Beta 1 and installs the older Lume; run `zzzyra-update` after installing.
 
-- Text installer in English, Portuguese, Spanish, French and German: automatic or manual disks, ext4, btrfs, XFS or F2FS, LUKS, four bootloaders.
-- Lume desktop (optional), in English, Portuguese, Spanish, French and German.
-- Optional applications, game mode, Windows compatibility, firewall and snapshots, all off by default.
-- Ly as the login screen of Lume.
-- zzzyra-update installs signed updates of the system and Lume.
-
-Known limits: Wi-Fi, AMD cards, dual boot, several monitors and screen sharing are untested on real hardware; Secure Boot is not supported.
+- Application menu settings: size, list or grid, at the button or centered, and a mark on new applications.
+- Neutral gray surfaces, stronger dividing lines, and application and tray icons in color again.
+- Clipboard entries and notifications can be removed one by one; one-line clipboard entries can be edited.
+- The clock widget can show only the time or only the date.
+- Fixed: typing with the menu open went to the Settings window.
+- Fixed: a maximized window stretched floating panels, and the dock's menu button was taller than its icons.
+- Fixed: System Monitor reported missing sensors.
+- Fixed: applications set to start with the session were listed turned off.

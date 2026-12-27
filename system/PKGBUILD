@@ -1,6 +1,6 @@
 pkgname=zzzyra-system
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Zzzyra system components"
 arch=(any)
 url="https://github.com/the-sleepless/zzzyra"
