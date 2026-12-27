@@ -32,13 +32,13 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 - Every bootloader also gets the file the firmware tries when it has lost the boot entry (`EFI/BOOT/BOOTX64.EFI`). Another system's file there is never overwritten; a unified image left by an earlier Zzzyra is replaced, except on a shared EFI partition, where that system is still installed.
 - GPU driver: detected and preselected (see [gpu-amd.md](gpu-amd.md)).
 - Graphical interface: Lume, selected by default when the ISO carries its package, or none (console only).
-- Login screen, installed and enabled with Lume: `greetd` running `system/zzzyra-greeter` (configuration in `system/greetd.toml`, applied by a drop-in of `greetd.service`). It asks for a password; Left and Right pick among the accounts of people; F1 powers off and F2 restarts. It starts Lume; `session=<command>` in `/etc/zzzyra/greeter.conf` starts something else.
+- Login screen, installed and enabled with Lume: `greetd` running `system/zzzyra-greeter` (configuration in `system/greetd.toml`, applied by a drop-in of `greetd.service`). It asks for a password; Left and Right pick among the accounts of people; F1 powers off and F2 restarts. Kernel messages below "critical" are not written over it or the consoles (`system/zzzyra-console.conf`); `journalctl -k` has them. It starts Lume; `session=<command>` in `/etc/zzzyra/greeter.conf` starts something else.
 - A system installed with Ly moves to it at the next boot after the update (`system/zzzyra-login`). Ly stays installed: `sudo systemctl disable greetd && sudo systemctl enable ly@tty1` goes back.
 - Optional AMD support, game mode and Windows compatibility (see their pages).
 - Applications, all off by default: Bluetooth, printing, power profiles, firewall (ufw or firewalld), fonts, web browser (Firefox or Chromium), Kate (with KWrite), Gwenview, Okular and Ark.
 - Extra packages: pacman and AUR lists with search; Space toggles and Enter applies.
 - AUR helper: sleep-aur, always installed (see [aur.md](aur.md)).
-- Snapshots (Snapper, Btrfs only): optional. `snap-pac` takes one before and after each pacman transaction and the cleanup timer keeps 10; no hourly snapshots.
+- Snapshots (Snapper, Btrfs only): optional. `snap-pac` takes one before and after each pacman transaction and the cleanup timer keeps 10; no hourly snapshots. `zzzyra-restore` (in `zzzyra-system`) lists them and puts the system back in one: `/home` is not touched, the kernels and initramfs on the EFI partition are rebuilt to match, and the system as it was is kept in an `@.before-<date>` subvolume (delete it once satisfied).
 
 ## Behavior
 

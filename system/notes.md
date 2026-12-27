@@ -1,12 +1,18 @@
-Zzzyra 0.1.0 Beta 4
+Zzzyra 0.1.0 Beta 5
 
-Installed systems get it with `zzzyra-update`. It installs `greetd` and `python`.
+Installed systems get it with `zzzyra-update`; sign out and in again afterwards.
 
-**The login screen changes at the next boot.** It asks for the password of the user shown; Left and Right pick another one. Ly stays installed: `sudo systemctl disable greetd && sudo systemctl enable ly@tty1` goes back to it.
+**Desktop monitors start at 75% brightness.** Settings > Screen goes from 25% to 100%.
 
-- A new login screen, without a session list: it starts Lume. `session=<command>` in `/etc/zzzyra/greeter.conf` starts something else.
-- A welcome screen in the first session.
-- Less processor use in Settings; a dodging dock opens only where it is.
-- System Monitor lists the applications that are open.
-- Fixed: the bell stayed lit, the screen could keep the console after switching back, and some text stayed in English.
-- ISO: named Zzzyra throughout, quieter boot, and the installer's choices follow the arrow keys. It installs Lume 0.1.0-12; run `zzzyra-update` after installing.
+- Alt+Tab shows the contents of each window.
+- Shortcuts no longer reach the focused application.
+- Global shortcuts for applications, such as push-to-talk: turn on the portal option in the application, then choose the keys in Settings > Shortcuts.
+- Marking of screenshots: pen, arrow, box, text and blur.
+- A microphone icon mutes all microphones while one is in use; the clipboard icon shows only when it has something.
+- A notification tells when a program crashes.
+- `zzzyra-restore` puts a Btrfs system back as it was in a snapshot.
+- Kernel messages are no longer written over the login screen.
+- Panel items offer to move and remove only in edit mode.
+- Fixed: screenshots and copied images were missing from the clipboard history.
+
+Known issue, also in earlier versions: a program already running in your session can cut Lume off from D-Bus (RUSTSEC-2026-0724). The fix is planned for the next version.

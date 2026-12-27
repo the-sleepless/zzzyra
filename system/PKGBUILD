@@ -1,6 +1,6 @@
 pkgname=zzzyra-system
 pkgver=0.1.0
-pkgrel=10
+pkgrel=11
 pkgdesc="Zzzyra system components"
 arch=(any)
 url="https://github.com/the-sleepless/zzzyra"
@@ -9,16 +9,18 @@ depends=(bash curl gnupg pacman greetd python)
 install=zzzyra-system.install
 backup=(etc/pam.d/zzzyra-greetd)
 _sleepaur=3.1.9
-source=(zzzyra-update zzzyra-greeter greetd.toml greetd-zzzyra.conf zzzyra-greeter.tmpfiles
-    zzzyra-login zzzyra-login.hook greetd-pam "sleep-aur-$_sleepaur.tar.gz::https://github.com/the-sleepless/sleep-aur/releases/download/v$_sleepaur/sleep-aur.tar.gz")
+source=(zzzyra-update zzzyra-restore zzzyra-greeter greetd.toml greetd-zzzyra.conf zzzyra-greeter.tmpfiles
+    zzzyra-login zzzyra-login.hook greetd-pam zzzyra-console.conf "sleep-aur-$_sleepaur.tar.gz::https://github.com/the-sleepless/sleep-aur/releases/download/v$_sleepaur/sleep-aur.tar.gz")
 noextract=("sleep-aur-$_sleepaur.tar.gz")
-sha256sums=(SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP e33ab807ab72ae76254075015fe04b8d0e658e44320e31dffd282ba60c7d9ecb)
+sha256sums=(SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP e33ab807ab72ae76254075015fe04b8d0e658e44320e31dffd282ba60c7d9ecb)
 
 package() {
     install -Dm755 zzzyra-update "$pkgdir/usr/bin/zzzyra-update"
+    install -Dm755 zzzyra-restore "$pkgdir/usr/bin/zzzyra-restore"
     install -Dm755 zzzyra-greeter "$pkgdir/usr/lib/zzzyra/greeter"
     install -Dm755 zzzyra-login "$pkgdir/usr/lib/zzzyra/login-setup"
     install -Dm644 zzzyra-login.hook "$pkgdir/usr/share/libalpm/hooks/zzzyra-login.hook"
+    install -Dm644 zzzyra-console.conf "$pkgdir/usr/lib/sysctl.d/20-zzzyra-console.conf"
     install -Dm644 greetd-pam "$pkgdir/etc/pam.d/zzzyra-greetd"
     install -Dm644 greetd.toml "$pkgdir/usr/share/zzzyra/greetd.toml"
     install -Dm644 greetd-zzzyra.conf "$pkgdir/usr/lib/systemd/system/greetd.service.d/zzzyra.conf"

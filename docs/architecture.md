@@ -7,7 +7,7 @@
 | `src/zzzyra_installer/` | Text installer (Python, Textual) |
 | `tests/` | Installer tests |
 | `iso/` | Files added to the archiso profile |
-| `system/` | `zzzyra-system` package: `zzzyra-update` and a pinned sleep-aur |
+| `system/` | `zzzyra-system` package: `zzzyra-update`, `zzzyra-restore`, the login screen, the console log level and a pinned sleep-aur |
 | `scripts/` | Package, ISO, test VM and release scripts |
 
 ## Installer

@@ -12,7 +12,7 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 Phase 1: installer TUI and boot tests. The installer offers the [Lume](https://github.com/the-sleepless/lume) interface when the ISO carries its package (installation, login screen and first session tested in a virtual machine).
 
-0.1.0 Beta 4 is published. Its ISO installed and booted in a virtual machine (UEFI), with automatic disks, ext4 and systemd-boot; btrfs, LUKS and the four bootloaders were tested with earlier ISOs. The installation from the current ISO was not tested on real hardware.
+0.1.0 Beta 5 is published. Its ISO installed and booted in a virtual machine (UEFI), with automatic disks, ext4 and systemd-boot; btrfs, LUKS and the four bootloaders were tested with earlier ISOs; restoring a snapshot was tested with systemd-boot and with Limine on LUKS. The installation from the current ISO was not tested on real hardware.
 
 ## Installing
 

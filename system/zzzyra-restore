@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Puts the system back as it was in a Snapper snapshot. The current one is kept
+# beside it; /home is not touched.
+set -euo pipefail
+
+die() {
+    echo "zzzyra-restore: $*" >&2
+    exit 1
+}
+
+[[ $EUID -eq 0 ]] || exec sudo -- "$0" "$@"
+[[ $(findmnt -no FSTYPE /) == btrfs ]] || die "snapshots need a Btrfs system."
+running=$(findmnt -no FSROOT /)
+[[ $running != /@.before-* ]] || die "a snapshot was already restored. Restart first."
+[[ $running == /@ ]] || die "the system is not in the @ subvolume, so it cannot be restored here."
+command -v snapper >/dev/null || die "Snapper is not installed."
+
+number=${1:-}
+if [[ -z $number ]]; then
+    snapper --no-dbus -c root list
+    echo
+    read -rp "Snapshot to restore (number): " number
+fi
+[[ $number =~ ^[1-9][0-9]*$ ]] || die "'$number' is not a snapshot number."
+[[ -d /.snapshots/$number/snapshot ]] || die "there is no snapshot $number."
+
+echo "The system, without /home, goes back to snapshot $number."
+echo "Packages installed or updated since then are undone. Close other programs first."
+read -rp "Type yes to continue: " answer
+[[ $answer == yes ]] || exit 0
+
+device=$(findmnt -no SOURCE /)
+device=${device%%\[*}
+work=$(mktemp -d)
+top=$work/top
+mkdir "$top" "$work/boot"
+mount -o subvolid=5 "$device" "$top"
+
+restored=$top/@.restored
+if [[ -e $restored ]]; then
+    umount "$top" && rm -rf "$work"
+    die "@.restored is left from an earlier attempt. Delete it first."
+fi
+swapped=false
+cleanup() {
+    status=$?
+    if [[ $swapped == false ]]; then
+        # The current system still boots: give it back its own kernels.
+        cp -r "$work/boot/." /boot/ 2>/dev/null || true
+        [[ -d $restored ]] && btrfs subvolume delete "$restored" >/dev/null
+        ((status == 0)) || echo "zzzyra-restore: failed. The system was not changed." >&2
+    fi
+    umount "$top" && rm -rf "$work"
+}
+trap cleanup EXIT
+
+btrfs subvolume snapshot "$top/@/.snapshots/$number/snapshot" "$restored" >/dev/null
+# The snapshot taken before a package operation holds pacman's lock.
+rm -f "$restored/var/lib/pacman/db.lck"
+# The restored subvolume has a new ID; the name is what finds it.
+sed -i -E 's/subvolid=[0-9]+,//g; s/,subvolid=[0-9]+//g' "$restored/etc/fstab"
+
+# /boot is not in the snapshot: its kernels must match the restored modules.
+# The last one is the unified image some bootloaders keep as their fallback.
+for file in /boot/vmlinuz-* /boot/initramfs-* /boot/EFI/BOOT/BOOTX64.EFI; do
+    if [[ -f $file ]]; then
+        mkdir -p "$work${file%/*}"
+        cp "$file" "$work$file"
+    fi
+done
+unshare --mount --propagation private bash -euc '
+    root=$1
+    # mkinitcpio looks up what / is mounted from: the new root must be a mount.
+    mount --bind "$root" "$root"
+    mount --rbind /dev "$root/dev"
+    mount -t proc proc "$root/proc"
+    mount --rbind /sys "$root/sys"
+    mount -t tmpfs tmpfs "$root/run"
+    mount -t tmpfs tmpfs "$root/tmp"
+    mount --bind /boot "$root/boot"
+    if mountpoint -q /efi; then mount --bind /efi "$root/efi"; fi
+    chroot "$root" /usr/bin/bash -euc '\''
+        for base in /usr/lib/modules/*/pkgbase; do
+            install -m644 "${base%/pkgbase}/vmlinuz" "/boot/vmlinuz-$(<"$base")"
+        done
+        mkinitcpio -P
+    '\''
+' restore "$restored"
+
+kept=@.before-$(date +%Y%m%d-%H%M%S)
+mv "$top/@" "$top/$kept"
+if ! mv "$restored" "$top/@"; then
+    mv "$top/$kept" "$top/@"
+    die "the snapshot could not take the system's place."
+fi
+swapped=true
+
+# Subvolumes inside the old system (the snapshots, the swap file) are not part
+# of a snapshot: they move to the restored one.
+while IFS= read -r -d '' nested; do
+    place=$top/@${nested#"$top/$kept"}
+    if [[ -e $place ]] && ! rmdir "$place" 2>/dev/null; then
+        echo "zzzyra-restore: $nested stayed in $kept, since $place is not empty." >&2
+        continue
+    fi
+    mkdir -p "${place%/*}"
+    mv "$nested" "$place"
+done < <(find "$top/$kept" -mindepth 1 -type d -inum 256 -prune -print0)
+
+echo
+echo "Restored. Restart now."
+echo "The system as it was is kept in the Btrfs subvolume $kept."
