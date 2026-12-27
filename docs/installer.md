@@ -44,7 +44,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 
 - Installing requires ticking the notice in the summary (see [TERMS.md](../TERMS.md)).
 - UEFI only.
-- Installs the `zzzyra-system` package (system name, `sleep-aur` and `zzzyra-update`).
+- Installs the `zzzyra-system` package (system name, login screen, `sleep-aur`, `zzzyra-update` and `zzzyra-restore`).
 - The installed system console uses the `lat9w-16` font, which has accented characters.
 - No recovery mode.
 - Basic errors are handled automatically: steps are retried and optional ones become warnings.

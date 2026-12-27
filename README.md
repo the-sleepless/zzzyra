@@ -10,13 +10,13 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 ## Status
 
-Phase 1: installer TUI and boot tests. The installer offers the [Lume](https://github.com/the-sleepless/lume) interface when the ISO carries its package (installation, login screen and first session tested in a virtual machine).
+Phase 1: installer TUI and boot tests. The installer offers [Lume](https://github.com/the-sleepless/lume) when the ISO carries its package.
 
-0.1.0 Beta 5 is published. Its ISO installed and booted in a virtual machine (UEFI), with automatic disks, ext4 and systemd-boot; btrfs, LUKS and the four bootloaders were tested with earlier ISOs; restoring a snapshot was tested with systemd-boot and with Limine on LUKS. The installation from the current ISO was not tested on real hardware.
+0.1.0 Beta 6 is published. Its ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4 and systemd-boot. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
 
 ## Installing
 
-Requirements: a 64-bit PC with UEFI, Secure Boot turned off and an internet connection. Minimum memory and disk sizes have not been measured; the tests used 6 GiB and a 40 GiB disk.
+Requirements: a 64-bit PC with UEFI, Secure Boot turned off and an internet connection. Minimum memory and disk sizes have not been measured; the tests used 4 to 6 GiB of memory and a 40 GiB disk.
 
 1. Download the ISO and its `.sha256` file, then check it: `sha256sum -c zzzyra-*.iso.sha256`.
 2. Write it to a USB stick with a tool such as Ventoy, or `dd` (this erases the stick).
