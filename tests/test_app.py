@@ -284,3 +284,36 @@ def test_the_warning_names_what_gets_formatted():
     warning = installer.erase_warning(manual)
     assert "/dev/sda2, /dev/sda3" in warning and "/dev/sda1" not in warning and "/dev/sda4" not in warning
     assert "/dev/sdb" in installer.erase_warning(DiskConfig(mode="auto", device="/dev/sdb"))
+
+
+@pytest.mark.asyncio
+async def test_arrows_walk_the_confirmation_choices(tmp_path):
+    from zzzyra_installer.screens import ConfirmScreen
+
+    app = InstallerApp(dry_run=True, log_path=tmp_path / "log")
+    async with app.run_test() as pilot:
+        app.push_screen(ConfirmScreen("summary", "warning"))
+        await pilot.pause()
+        assert app.focused.id == "accept"
+        await pilot.press("down")
+        assert app.focused.id == "back"  # installing stays off until accepted
+        await pilot.press("up", "space", "down")
+        assert app.focused.id == "ok"
+        await pilot.press("right")
+        assert app.focused.id == "back"
+
+
+@pytest.mark.asyncio
+async def test_arrows_choose_between_rebooting_and_quitting(tmp_path):
+    from zzzyra_installer.screens import InstallScreen
+
+    app = InstallerApp(dry_run=True, log_path=tmp_path / "log")
+    async with app.run_test() as pilot:
+        await app.push_screen(InstallScreen([], tmp_path / "log", dry_run=False))
+        await app.workers.wait_for_complete()
+        await pilot.pause()
+        assert app.focused.id == "reboot"
+        await pilot.press("right")
+        assert app.focused.id == "close"
+        await pilot.press("left")
+        assert app.focused.id == "reboot"

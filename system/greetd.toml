@@ -1,0 +1,12 @@
+# The Zzzyra login screen. To use greetd's own settings instead, remove
+# /etc/systemd/system/greetd.service.d/ or mask the drop-in of zzzyra-system.
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/lib/zzzyra/greeter"
+user = "greeter"
+
+[general]
+# greetd's rules and the wallet: see /etc/pam.d/zzzyra-greetd.
+service = "zzzyra-greetd"

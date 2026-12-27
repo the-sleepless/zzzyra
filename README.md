@@ -4,15 +4,15 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 ## [⬇ Download the installer ISO](https://github.com/the-sleepless/zzzyra/releases/latest)
 
-**Beta, for testing.** The current ISO has not been installed in any machine yet, and the installer can erase disks: use a computer with nothing important on it.
+**Beta, for testing.** The current ISO has been installed in virtual machines only, and the installer can erase disks: use a computer with nothing important on it.
 
 ![Lume, the desktop of Zzzyra](https://raw.githubusercontent.com/the-sleepless/lume/main/docs/screenshots/desktop.png)
 
 ## Status
 
-Phase 1: installer TUI and boot tests. The installer offers the [Lume](https://github.com/the-sleepless/lume) interface when the ISO carries its package (installation and first session tested in a virtual machine, before Ly became its login screen).
+Phase 1: installer TUI and boot tests. The installer offers the [Lume](https://github.com/the-sleepless/lume) interface when the ISO carries its package (installation, login screen and first session tested in a virtual machine).
 
-0.1.0 Beta is published. An earlier ISO installed and booted in a virtual machine (UEFI), including with btrfs, LUKS and all four bootloaders; the published one has had no installation test, and no version was tested on real hardware.
+0.1.0 Beta 4 is published. Its ISO installed and booted in a virtual machine (UEFI), with automatic disks, ext4 and systemd-boot; btrfs, LUKS and the four bootloaders were tested with earlier ISOs. The installation from the current ISO was not tested on real hardware.
 
 ## Installing
 

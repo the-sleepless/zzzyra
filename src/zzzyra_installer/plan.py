@@ -146,7 +146,7 @@ def packages(cfg: InstallConfig, vendors: frozenset[str], microcode: str | None)
     if cfg.amd_corectrl:
         pkgs.append("corectrl")
     if cfg.interface == "lume":
-        pkgs += ["ly", "kwallet-pam"]
+        pkgs += ["greetd", "python", "kwallet-pam"]
     if cfg.game_mode:
         pkgs.append("gamemode")
     if cfg.windows_compat:
@@ -781,7 +781,7 @@ def build_plan(
             Step(tr("Install Lume"), ("arch-chroot", MNT, "pacman", "-U", "--noconfirm", CACHED_LUME), retries=2),
             # Its unit conflicts with the console's, and at boot either one could win.
             Step(tr("Free the console for the login screen"), chroot("systemctl", "disable", "getty@tty1.service")),
-            Step(tr("Enable the login screen"), chroot("systemctl", "enable", "ly@tty1.service")),
+            Step(tr("Enable the login screen"), chroot("systemctl", "enable", "greetd.service")),
         ]
 
     if cfg.bootloader == "systemd-boot":

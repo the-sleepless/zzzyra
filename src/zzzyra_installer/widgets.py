@@ -45,6 +45,7 @@ InputScreen, ConfirmScreen { align: center middle; }
 Button, Button:hover { border: none; height: 1; }
 Button.-error { background: #aa0000; color: #ffffff; text-style: bold; }
 Button:focus { border: none; background: #0000aa; color: #ffffff; text-style: bold; }
+#warning, #accept { margin-top: 1; }
 #accept, #accept:focus { border: none; padding: 0; background: $background; background-tint: transparent; }
 #accept:focus > .toggle--label { background: #0000aa; color: #ffffff; text-style: bold; }
 InstallScreen #status, InstallScreen #progress { margin: 1 3 0 3; }

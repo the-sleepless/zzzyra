@@ -1,0 +1,11 @@
+# The live system names itself Zzzyra at boot, after the base package is installed.
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = filesystem
+
+[Action]
+Description = Naming the live system...
+When = PostTransaction
+Exec = /usr/bin/cp --remove-destination /usr/local/share/zzzyra/os-release /etc/os-release

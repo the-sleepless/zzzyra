@@ -1,0 +1,11 @@
+#%PAM-1.0
+# greetd's own rules, plus opening the KDE wallet with the login password.
+auth       include      greetd
+-auth      optional     pam_kwallet5.so
+
+account    include      greetd
+
+password   include      system-local-login
+
+session    include      greetd
+-session   optional     pam_kwallet5.so      auto_start

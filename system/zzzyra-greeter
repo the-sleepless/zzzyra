@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""The Zzzyra login screen: a user line and a password line on the console.
+
+greetd runs it on tty1 and does the authentication; this only asks and hands
+over. The user is picked, not typed: Left and Right go through the accounts of
+people. It offers no session list: it starts the session of the settings file,
+Lume unless changed.
+"""
+
+import json
+import os
+import pwd
+import socket
+import struct
+import subprocess
+import sys
+import termios
+import tty
+
+SETTINGS = "/etc/zzzyra/greeter.conf"
+LAST_USER = "/var/cache/zzzyra-greeter/user"
+SESSION = "lume"
+ENVIRONMENT = ["XDG_SESSION_TYPE=wayland", "XDG_CURRENT_DESKTOP=Lume"]
+
+DIM, BRIGHT, RED, RESET = "\x1b[90m", "\x1b[97m", "\x1b[91m", "\x1b[0m"
+# Width of the longest label and the space after it; inputs start there.
+INDENT = len("password: ")
+FIELD = 24
+
+# The console and terminal emulators send different codes for F1 and F2.
+POWEROFF = ("\x1b[[A", "\x1bOP")
+REBOOT = ("\x1b[[B", "\x1bOQ")
+
+
+class Refused(Exception):
+    """greetd did not accept: what to tell the person."""
+
+
+class Greetd:
+    """greetd's protocol: JSON messages, each behind its length."""
+
+    def __init__(self, path):
+        self.socket = socket.socket(socket.AF_UNIX)
+        self.socket.connect(path)
+
+    def _read(self, size):
+        data = b""
+        while len(data) < size:
+            part = self.socket.recv(size - len(data))
+            if not part:
+                raise ConnectionError("greetd closed the connection")
+            data += part
+        return data
+
+    def request(self, **message):
+        body = json.dumps(message).encode()
+        self.socket.sendall(struct.pack("=I", len(body)) + body)
+        (size,) = struct.unpack("=I", self._read(4))
+        return json.loads(self._read(size))
+
+    def log_in(self, user, password, command):
+        """Authenticates and starts the session, or raises `Refused`."""
+        reply = self.request(type="create_session", username=user)
+        notes = []
+        while reply["type"] == "auth_message":
+            kind = reply["auth_message_type"]
+            if kind in ("info", "error"):
+                notes.append(reply["auth_message"])
+                reply = self.request(type="post_auth_message_response")
+            else:
+                reply = self.request(type="post_auth_message_response", response=password)
+        if reply["type"] == "success":
+            reply = self.request(type="start_session", cmd=command, env=ENVIRONMENT)
+        if reply["type"] != "success":
+            self.request(type="cancel_session")
+            wrong = reply.get("error_type") == "auth_error"
+            text = "wrong user or password" if wrong else reply.get("description", "login failed")
+            raise Refused(" ".join([*notes, text]))
+
+
+def session_command(path=SETTINGS):
+    """The command of `session=` in the settings file, else Lume."""
+    command = SESSION
+    try:
+        with open(path, encoding="utf-8") as file:
+            for line in file:
+                key, separator, value = line.partition("=")
+                if separator and key.strip() == "session" and value.strip():
+                    command = value.strip()
+    except OSError:
+        pass
+    # greetd puts these words, unquoted, after `exec` in a shell that has read
+    # the profile. systemd-cat keeps the session's output in the journal.
+    return ["systemd-cat", "--identifier=zzzyra-session", *command.split()]
+
+
+def last_user(path=LAST_USER):
+    try:
+        with open(path, encoding="utf-8") as file:
+            return file.read().strip()[:64]
+    except OSError:
+        return ""
+
+
+def remember(user, path=LAST_USER):
+    try:
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(user)
+    except OSError:
+        pass  # Only the next screen starts empty.
+
+
+def people(accounts=None):
+    """The accounts someone signs in to: regular ids with a shell."""
+    accounts = pwd.getpwall() if accounts is None else accounts
+    return sorted(
+        account.pw_name
+        for account in accounts
+        if 1000 <= account.pw_uid < 60000 and not account.pw_shell.endswith(("nologin", "false"))
+    )
+
+
+class Form:
+    """What is typed, and which line has the cursor.
+
+    With accounts to pick from the user line is fixed and the cursor stays on
+    the password; with none, the name is typed.
+    """
+
+    def __init__(self, users=(), last=""):
+        self.users = list(users)
+        self.at = self.users.index(last) if last in self.users else 0
+        self.user = self.users[self.at] if self.users else last
+        self.password = ""
+        self.on_password = bool(self.user)
+        self.message = ""
+
+    def _pick(self, by):
+        to = self.at + by
+        if 0 <= to < len(self.users):
+            self.at, self.user = to, self.users[to]
+            self.password = self.message = ""
+
+    def key(self, key):
+        """Takes one key; returns True when the form is ready to be sent."""
+        if self.users and key in ("\x1b[D", "\x1b[C"):
+            self._pick(-1 if key == "\x1b[D" else 1)
+        elif key in ("\r", "\n"):
+            if self.on_password:
+                return bool(self.user)
+            self.on_password = bool(self.user)
+        elif not self.users and key in ("\t", "\x1b[A", "\x1b[B"):
+            self.on_password = not self.on_password if key == "\t" else key == "\x1b[B"
+        elif key in ("\x7f", "\b"):
+            self._edit(lambda text: text[:-1])
+        elif key == "\x15":  # Ctrl+U
+            self._edit(lambda text: "")
+        elif len(key) == 1 and key.isprintable():
+            self._edit(lambda text: (text + key)[:128])
+        return False
+
+    def _edit(self, change):
+        self.message = ""
+        if self.on_password:
+            self.password = change(self.password)
+        else:
+            self.user = change(self.user)
+
+
+def screen(form, columns, rows):
+    """The escape codes that paint the whole screen."""
+    left = max((columns - INDENT - FIELD) // 2, 0) + 1
+    top = max(rows // 2 - 1, 1)
+    shown = "*" * min(len(form.password), FIELD)
+
+    def line(row, text):
+        return f"\x1b[{row};{left}H{text}{RESET}"
+
+    name = form.user[-FIELD:]
+    after = f"{DIM} >" if form.at + 1 < len(form.users) else ""
+    out = "\x1b[2J"
+    out += line(top, f"{DIM}{'user:':<{INDENT}}{BRIGHT}{name}{after}")
+    if form.at > 0:
+        out += f"\x1b[{top};{max(left - 2, 1)}H{DIM}<{RESET}"
+    out += line(top + 1, f"{DIM}{'password:':<{INDENT}}{BRIGHT}{shown}")
+    if form.message:
+        out += line(top + 3, f"{RED}{form.message[:INDENT + FIELD]}")
+    typed = shown if form.on_password else form.user[-FIELD:]
+    out += f"\x1b[{top + form.on_password};{left + INDENT + len(typed)}H"
+    return out
+
+
+def read_key():
+    """One key: a character, or the whole escape sequence of a special one."""
+    data = os.read(sys.stdin.fileno(), 32)
+    text = data.decode("utf-8", errors="ignore")
+    return [text] if text.startswith("\x1b") else list(text)
+
+
+def paint(form):
+    size = os.get_terminal_size()
+    sys.stdout.write(screen(form, size.columns, size.lines))
+    sys.stdout.flush()
+
+
+def main():
+    path = os.environ.get("GREETD_SOCK")
+    if not path:
+        sys.exit("zzzyra-greeter: run it from greetd")
+    form = Form(people(), last_user())
+    saved = termios.tcgetattr(sys.stdin)
+    try:
+        tty.setraw(sys.stdin)
+        while True:
+            paint(form)
+            for key in read_key():
+                if key in POWEROFF or key in REBOOT:
+                    verb = "poweroff" if key in POWEROFF else "reboot"
+                    subprocess.run(["systemctl", verb], check=False)
+                elif form.key(key):
+                    try:
+                        Greetd(path).log_in(form.user, form.password, session_command())
+                        remember(form.user)
+                        return
+                    except (Refused, OSError) as error:
+                        form.password = ""
+                        form.message = str(error)
+                    break
+    finally:
+        termios.tcsetattr(sys.stdin, termios.TCSADRAIN, saved)
+        sys.stdout.write("\x1b[2J\x1b[H" + RESET)
+
+
+if __name__ == "__main__":
+    main()

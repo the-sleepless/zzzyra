@@ -1,0 +1,15 @@
+#!/bin/bash
+# Moves a system that logs in through Ly to the Zzzyra login screen, at the next
+# boot: the running session is left alone, and Ly stays installed to go back.
+set -euo pipefail
+
+command -v greetd >/dev/null || exit 0
+systemctl is-enabled --quiet ly@tty1.service 2>/dev/null || exit 0
+systemd-tmpfiles --create zzzyra-greeter.conf
+systemctl disable --quiet ly@tty1.service
+if ! systemctl enable --quiet greetd.service; then
+    systemctl enable --quiet ly@tty1.service
+    exit 1
+fi
+echo "The new login screen starts at the next boot. To go back to Ly:"
+echo "  sudo systemctl disable greetd && sudo systemctl enable ly@tty1"

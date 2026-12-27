@@ -217,14 +217,14 @@ def test_networkmanager_leaves_networkd_alone():
 
 def test_lume_installs_the_ly_login_screen():
     commands = argvs(build_plan(cfg(interface="lume"), SECRETS))
-    assert any(c.startswith("pacstrap") and {"ly", "kwallet-pam"} <= set(c.split()) for c in commands)
+    assert any(c.startswith("pacstrap") and {"greetd", "kwallet-pam"} <= set(c.split()) for c in commands)
     assert "arch-chroot /mnt pacman -U --noconfirm /var/cache/pacman/pkg/lume.pkg.tar.zst" in commands
     assert "arch-chroot /mnt systemctl disable getty@tty1.service" in commands
-    assert "arch-chroot /mnt systemctl enable ly@tty1.service" in commands
+    assert "arch-chroot /mnt systemctl enable greetd.service" in commands
 
 
 def test_console_only_has_no_login_screen():
-    assert not any("ly@tty1" in c or "getty@tty1" in c for c in argvs(build_plan(cfg(), SECRETS)))
+    assert not any("greetd.service" in c or "getty@tty1" in c for c in argvs(build_plan(cfg(), SECRETS)))
 
 
 def test_unknown_interface_is_rejected():

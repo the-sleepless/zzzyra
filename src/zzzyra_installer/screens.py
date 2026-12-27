@@ -40,8 +40,21 @@ class InputScreen(ModalScreen[str | None]):
         self.dismiss(None)
 
 
+# Every arrow walks the choices, so none has to be guessed.
+ARROWS = [("up,left", "step(-1)", ""), ("down,right", "step(1)", "")]
+
+
+def step_focus(screen: Screen, selector: str, by: int) -> None:
+    """Moves the focus among the enabled widgets named by `selector`, around the ends."""
+    choices = [widget for widget in screen.query(selector) if not widget.disabled]
+    if not choices:
+        return
+    at = choices.index(screen.focused) if screen.focused in choices else -by
+    choices[(at + by) % len(choices)].focus()
+
+
 class ConfirmScreen(ModalScreen[bool]):
-    BINDINGS = [("escape", "back", "Back"), ("left", "app.focus_previous", ""), ("right", "app.focus_next", "")]
+    BINDINGS = [("escape", "back", "Back"), *ARROWS]
 
     def __init__(self, summary: str, warning: str) -> None:
         super().__init__()
@@ -54,7 +67,7 @@ class ConfirmScreen(ModalScreen[bool]):
             lines = self.summary.split("\n")
             half = (len(lines) + 1) // 2
             # Two columns, so that every choice is in view before confirming.
-            with VerticalScroll(id="summary-box"):
+            with VerticalScroll(id="summary-box", can_focus=False):
                 with Horizontal(id="summary-columns"):
                     yield Static("\n".join(lines[:half]), markup=False)
                     yield Static("\n".join(lines[half:]), markup=False)
@@ -66,7 +79,11 @@ class ConfirmScreen(ModalScreen[bool]):
                 yield Button(tr("Back"), id="back")
 
     def on_mount(self) -> None:
-        self.query_one("#back", Button).focus()
+        # The notice is the first thing to answer.
+        self.query_one("#accept", Checkbox).focus()
+
+    def action_step(self, by: int) -> None:
+        step_focus(self, "#accept, .buttons Button", by)
 
     @on(Checkbox.Changed, "#accept")
     def accepted(self, event: Checkbox.Changed) -> None:
@@ -81,7 +98,7 @@ class ConfirmScreen(ModalScreen[bool]):
 
 
 class InstallScreen(Screen):
-    BINDINGS = [("q", "close", "Quit")]
+    BINDINGS = [("q", "close", "Quit"), *ARROWS]
 
     def __init__(self, steps: list[Step], log: Path, dry_run: bool) -> None:
         super().__init__()
@@ -158,6 +175,9 @@ class InstallScreen(Screen):
     @on(Button.Pressed, "#reboot")
     def reboot_pressed(self) -> None:
         subprocess.run(["systemctl", "reboot"], check=False)
+
+    def action_step(self, by: int) -> None:
+        step_focus(self, ".buttons Button", by)
 
     def action_close(self) -> None:
         if self.finished:

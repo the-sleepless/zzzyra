@@ -17,6 +17,7 @@ mkdir -p "$root/build"
 cp -a "$releng" "$profile"
 
 cp -a "$root/iso/airootfs/." "$profile/airootfs/"
+cp "$root/iso/syslinux/splash.png" "$profile/syslinux/splash.png"
 mkdir -p "$profile/airootfs/usr/local/lib/zzzyra"
 cp -a "$root/src/zzzyra_installer" "$profile/airootfs/usr/local/lib/zzzyra/"
 "$root/scripts/build-package.sh" "$profile/airootfs/usr/local/share/zzzyra"
@@ -41,11 +42,15 @@ sort -u "$profile/packages.x86_64" "$root/iso/packages.extra" -o "$profile/packa
 cat "$root/iso/zlogin" >> "$profile/airootfs/root/.zlogin"
 
 find "$profile/efiboot" "$profile/syslinux" "$profile/grub" -type f \( -name '*.conf' -o -name '*.cfg' \) \
-    -exec sed -i -e 's/Arch Linux/Zzzyra/g' {} +
+    -exec sed -i -e 's/Arch Linux/Zzzyra/g' \
+    -e 's/archisobasedir=%INSTALL_DIR%/quiet loglevel=3 systemd.show_status=true &/' {} +
 
 sed -i \
     -e 's/^iso_name=.*/iso_name="zzzyra"/' \
     -e 's/^iso_application=.*/iso_application="Zzzyra Installer"/' \
+    -e 's/^iso_label=.*/iso_label="ZZZYRA_OS"/' \
+    -e 's|^iso_publisher=.*|iso_publisher="Zzzyra <https://github.com/the-sleepless/zzzyra>"|' \
+    -e 's/^install_dir=.*/install_dir="zzzyra"/' \
     "$profile/profiledef.sh"
 echo 'file_permissions["/usr/local/bin/zzzyra-installer"]="0:0:755"' >> "$profile/profiledef.sh"
 
@@ -58,7 +63,12 @@ if [[ " $* " == *" --prepare "* ]]; then
     exit 0
 fi
 
-sudo mkarchiso -v -r -w "$work" -o "$out" "$profile"
+# mkarchiso names the EFI partition after Arch and takes no option for it.
+mkarchiso="$root/build/mkarchiso"
+sed 's/-n ARCHISO_EFI/-n ZZZYRA_EFI/' "$(command -v mkarchiso)" >"$mkarchiso"
+grep -q -- '-n ZZZYRA_EFI' "$mkarchiso" || echo "mkarchiso changed: the EFI partition keeps its name." >&2
+
+sudo bash "$mkarchiso" -v -r -w "$work" -o "$out" "$profile"
 
 iso="$(ls -t "$out"/*.iso | head -n 1)"
 (cd "$out" && sha256sum "${iso##*/}" | sudo tee "${iso##*/}.sha256" >/dev/null)

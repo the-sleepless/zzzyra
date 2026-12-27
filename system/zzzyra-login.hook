@@ -1,0 +1,10 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = zzzyra-system
+
+[Action]
+Description = Setting up the Zzzyra login screen...
+When = PostTransaction
+Exec = /usr/lib/zzzyra/login-setup
