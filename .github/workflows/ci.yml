@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # The installer runs on Arch, so CI does too.
+    container: archlinux:base-devel
+    steps:
+      - name: Install dependencies
+        run: |
+          # The image drops the locale list, which the installer reads.
+          sed -i '/^NoExtract/d' /etc/pacman.conf
+          pacman -Syu --noconfirm glibc kbd tzdata python python-textual python-pytest python-pytest-asyncio
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the shell scripts
+        run: |
+          for script in scripts/*.sh system/zzzyra-update; do bash -n "$script"; done
+      - name: Test
+        run: PYTHONPATH=src pytest -q

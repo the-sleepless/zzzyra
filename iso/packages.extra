@@ -1,0 +1,15 @@
+arch-install-scripts
+btrfs-progs
+cryptsetup
+dosfstools
+e2fsprogs
+efibootmgr
+f2fs-tools
+gptfdisk
+iwd
+parted
+pciutils
+python-textual
+reflector
+terminus-font
+xfsprogs

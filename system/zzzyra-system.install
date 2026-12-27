@@ -1,0 +1,10 @@
+post_install() {
+    rm -f etc/os-release
+    install -m644 usr/lib/zzzyra/os-release etc/os-release
+    grep -q '^NoExtract.*etc/os-release' etc/pacman.conf ||
+        sed -i '/^\[options\]/a NoExtract = etc/os-release' etc/pacman.conf
+}
+
+post_upgrade() {
+    post_install
+}

@@ -1,0 +1,1024 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Pacman mirror countries. Space toggles, Enter applies."
+msgstr "Pays des miroirs pacman. Espace coche, Entrée applique."
+
+msgid "Partitions, filesystem, encryption and swap."
+msgstr "Partitions, système de fichiers, chiffrement et swap."
+
+msgid "Backend, Wi-Fi and time sync."
+msgstr "Backend, Wi-Fi et synchronisation de l'heure."
+
+msgid "Accounts, passwords and sudo."
+msgstr "Comptes, mots de passe et sudo."
+
+msgid "Audio server"
+msgstr "Serveur audio"
+
+msgid "Both handle speakers and microphones. PipeWire is recommended."
+msgstr "Les deux gèrent haut-parleurs et micros. PipeWire est recommandé."
+
+msgid "invalid audio server: {}"
+msgstr "serveur audio non valide : {}"
+
+msgid "GPU, kernel, bootloader and options."
+msgstr "GPU, noyau, chargeur d'amorçage et options."
+
+msgid "Applications"
+msgstr "Applications"
+
+msgid "Optional. All off by default."
+msgstr "Facultatives. Toutes désactivées par défaut."
+
+msgid "Pick packages from pacman and the AUR."
+msgstr "Choisissez des paquets de pacman et de l'AUR."
+
+msgid "Disk used for the installation."
+msgstr "Disque utilisé pour l'installation."
+
+msgid "Edit partitions (cfdisk)"
+msgstr "Modifier les partitions (cfdisk)"
+
+msgid "Opens cfdisk to create and delete partitions on the chosen disk."
+msgstr "Ouvre cfdisk pour créer et supprimer des partitions sur le disque choisi."
+
+msgid "Partition used as /."
+msgstr "Partition utilisée comme /."
+
+msgid "Existing EFI partition."
+msgstr "Partition EFI existante."
+
+msgid "Erases the chosen root partition."
+msgstr "Efface la partition racine choisie."
+
+msgid "EFI size"
+msgstr "Taille de l'EFI"
+
+msgid "Size of the boot partition."
+msgstr "Taille de la partition d'amorçage."
+
+msgid "Separate /home"
+msgstr "/home séparé"
+
+msgid "Puts /home on its own partition."
+msgstr "Place /home sur sa propre partition."
+
+msgid "/home partition"
+msgstr "Partition /home"
+
+msgid "Existing partition for /home. It is not formatted."
+msgstr "Partition existante pour /home. Elle n'est pas formatée."
+
+msgid "Root size"
+msgstr "Taille de la racine"
+
+msgid "The rest of the disk goes to /home."
+msgstr "Le reste du disque va à /home."
+
+msgid "zram compresses in memory and is the default."
+msgstr "zram compresse en mémoire et est la valeur par défaut."
+
+msgid "Swap partition"
+msgstr "Partition swap"
+
+msgid "Existing partition to be formatted as swap."
+msgstr "Partition existante à formater en swap."
+
+msgid "Swap size"
+msgstr "Taille du swap"
+
+msgid "Use at least your RAM size to hibernate."
+msgstr "Prenez au moins la taille de la RAM pour hiberner."
+
+msgid "Network manager"
+msgstr "Gestionnaire réseau"
+
+msgid "Backend to install and enable."
+msgstr "Backend à installer et activer."
+
+msgid "Wi-Fi network"
+msgstr "Réseau Wi-Fi"
+
+msgid "Network name. Leave empty to use a cable."
+msgstr "Nom du réseau. Laissez vide pour utiliser un câble."
+
+msgid "Wi-Fi password"
+msgstr "Mot de passe Wi-Fi"
+
+msgid "Connects now and saves to the installed system."
+msgstr "Se connecte maintenant et l'enregistre dans le système installé."
+
+msgid "Time sync (NTP)"
+msgstr "Synchroniser l'heure (NTP)"
+
+msgid "Sets the clock from the internet."
+msgstr "Règle l'horloge par internet."
+
+msgid "Root password"
+msgstr "Mot de passe root"
+
+msgid "Optional. Without one, the root account stays locked."
+msgstr "Facultatif. Sans lui, le compte root reste verrouillé."
+
+msgid "Add user"
+msgstr "Ajouter un utilisateur"
+
+msgid "Creates another account."
+msgstr "Crée un autre compte."
+
+msgid "Remove extra users"
+msgstr "Retirer les autres comptes"
+
+msgid "Discards the added accounts."
+msgstr "Abandonne les comptes ajoutés."
+
+msgid "Zen is the gaming default. Space toggles, Enter applies."
+msgstr "Zen est le choix pour le jeu. Espace coche, Entrée applique."
+
+msgid "multilib repository"
+msgstr "Dépôt multilib"
+
+msgid "32-bit libraries for Steam and games."
+msgstr "Bibliothèques 32 bits pour Steam et les jeux."
+
+msgid "Parallel downloads"
+msgstr "Téléchargements parallèles"
+
+msgid "How many packages pacman downloads at once."
+msgstr "Nombre de paquets téléchargés à la fois par pacman."
+
+msgid "Colour in pacman"
+msgstr "Couleurs dans pacman"
+
+msgid "Coloured terminal output."
+msgstr "Sortie du terminal en couleur."
+
+msgid "bluez with its service enabled."
+msgstr "bluez avec son service activé."
+
+msgid "Printing"
+msgstr "Impression"
+
+msgid "CUPS with socket activation."
+msgstr "CUPS avec activation par socket."
+
+msgid "Power profiles"
+msgstr "Profils d'énergie"
+
+msgid "Blocks incoming connections. ufw is simple; firewalld uses network zones."
+msgstr "Bloque les connexions entrantes. ufw est simple ; firewalld utilise des zones."
+
+msgid "invalid firewall: {}"
+msgstr "pare-feu non valide : {}"
+
+msgid "I read the notice: disk data can be erased and there is no warranty (TERMS.md)."
+msgstr "J'ai lu l'avis : des données du disque peuvent être effacées, sans garantie (TERMS.md)."
+
+msgid "Zzzyra is free software (GPL-3.0-or-later), provided without warranty, as far as the law allows. Back up your data first. You are responsible for following the laws and software licenses that apply to you. Your mandatory consumer rights are not affected."
+msgstr "Zzzyra est un logiciel libre (GPL-3.0-or-later), fourni sans garantie, dans la mesure permise par la loi. Sauvegardez d'abord vos données. Vous êtes responsable du respect des lois et licences qui vous concernent. Vos droits impératifs de consommateur ne sont pas affectés."
+
+msgid "Extra fonts"
+msgstr "Polices supplémentaires"
+
+msgid "Noto, emoji, DejaVu and Liberation."
+msgstr "Noto, emoji, DejaVu et Liberation."
+
+msgid "Pacman packages"
+msgstr "Paquets pacman"
+
+msgid "Official repositories. Space toggles, Enter applies."
+msgstr "Dépôts officiels. Espace coche, Entrée applique."
+
+msgid "Sleep-AUR packages"
+msgstr "Paquets Sleep-AUR"
+
+msgid "Installed by sleep-aur. The AUR is community-maintained and unreviewed."
+msgstr "Installés par sleep-aur. L'AUR est communautaire et non vérifié."
+
+msgid "Save configuration"
+msgstr "Enregistrer la configuration"
+
+msgid "Writes your choices to zzzyra-config.json, without passwords."
+msgstr "Écrit vos choix dans zzzyra-config.json, sans les mots de passe."
+
+msgid "zram (memory)"
+msgstr "zram (mémoire)"
+
+msgid "Partition"
+msgstr "Partition"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "{} failed and was skipped"
+msgstr "{} a échoué et a été ignoré"
+
+msgid "none"
+msgstr "aucun"
+
+msgid "Create swap file"
+msgstr "Créer le fichier swap"
+
+msgid "Enable swap"
+msgstr "Activer le swap"
+
+msgid "Temporarily allow pacman for the AUR"
+msgstr "Autoriser temporairement pacman pour l'AUR"
+
+msgid "Remove temporary permission"
+msgstr "Retirer l'autorisation temporaire"
+
+msgid "set the extra users' passwords"
+msgstr "définissez les mots de passe des autres comptes"
+
+msgid "password cannot contain line breaks"
+msgstr "le mot de passe ne peut pas contenir de saut de ligne"
+
+msgid "Configure pacman"
+msgstr "Configurer pacman"
+
+msgid "Enable Bluetooth"
+msgstr "Activer le Bluetooth"
+
+msgid "Enable printing"
+msgstr "Activer l'impression"
+
+msgid "Enable power profiles"
+msgstr "Activer les profils d'énergie"
+
+msgid "Enable firewall"
+msgstr "Activer le pare-feu"
+
+msgid "Turn on firewall rules"
+msgstr "Appliquer les règles du pare-feu"
+
+msgid "Format /home"
+msgstr "Formater /home"
+
+msgid "Format swap"
+msgstr "Formater le swap"
+
+msgid "Mount /home"
+msgstr "Monter /home"
+
+msgid "Refresh package databases"
+msgstr "Actualiser les bases de paquets"
+
+msgid "Set root password"
+msgstr "Définir le mot de passe root"
+
+msgid "Save Wi-Fi network"
+msgstr "Enregistrer le réseau Wi-Fi"
+
+msgid "Configure wired network"
+msgstr "Configurer le réseau filaire"
+
+msgid "Configure DNS"
+msgstr "Configurer le DNS"
+
+msgid "Disable swap"
+msgstr "Désactiver le swap"
+
+msgid "unrecognised EFI partition: {}"
+msgstr "partition EFI non reconnue : {}"
+
+msgid "Install from AUR: {}"
+msgstr "Installer depuis l'AUR : {}"
+
+msgid "Create swap partition"
+msgstr "Créer la partition swap"
+
+msgid "Create /home partition"
+msgstr "Créer la partition /home"
+
+msgid "Install bootloader"
+msgstr "Installer le chargeur d'amorçage"
+
+msgid "Write fallback boot entry"
+msgstr "Écrire l'entrée de démarrage de secours"
+
+msgid "Create user {}"
+msgstr "Créer l'utilisateur {}"
+
+msgid "Set password for {}"
+msgstr "Définir le mot de passe de {}"
+
+msgid "Selected"
+msgstr "Sélection"
+
+msgid "duplicate users"
+msgstr "utilisateurs en double"
+
+msgid "invalid Wi-Fi network name"
+msgstr "nom de réseau Wi-Fi non valide"
+
+msgid "invalid parallel downloads"
+msgstr "nombre de téléchargements parallèles non valide"
+
+msgid "invalid swap size"
+msgstr "taille de swap non valide"
+
+msgid "encryption with a separate /home is not supported yet"
+msgstr "le chiffrement avec un /home séparé n'est pas encore pris en charge"
+
+msgid "with encryption use zram or a swap file"
+msgstr "avec le chiffrement, utilisez zram ou un fichier swap"
+
+msgid "swap files are not supported on F2FS"
+msgstr "F2FS ne prend pas en charge les fichiers swap"
+
+msgid "root size must be 20 to 4096 GiB"
+msgstr "la racine doit faire de 20 à 4096 Gio"
+
+msgid "the same partition was used twice"
+msgstr "la même partition a été utilisée deux fois"
+
+msgid "invalid swap type: {}"
+msgstr "type de swap non valide : {}"
+
+msgid "invalid EFI size: {}"
+msgstr "taille d'EFI non valide : {}"
+
+msgid "choose the /home partition"
+msgstr "choisissez la partition /home"
+
+msgid "choose the swap partition"
+msgstr "choisissez la partition swap"
+
+msgid "Wi-Fi connected."
+msgstr "Wi-Fi connecté."
+
+msgid "Could not connect to Wi-Fi."
+msgstr "Connexion au Wi-Fi impossible."
+
+msgid "Could not load the list. Check the network."
+msgstr "Impossible de charger la liste. Vérifiez le réseau."
+
+msgid "cfdisk only opens as root, outside dry-run, with a disk selected."
+msgstr "cfdisk ne s'ouvre qu'en root, hors simulation, avec un disque choisi."
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "The password cannot be empty."
+msgstr "Le mot de passe ne peut pas être vide."
+
+msgid "Grant sudo? (y/n)"
+msgstr "Accorder sudo ? (y/n)"
+
+msgid "Configuration saved to {}"
+msgstr "Configuration enregistrée dans {}"
+
+msgid "Password for {}"
+msgstr "Mot de passe de {}"
+
+msgid "Extra user"
+msgstr "Autre utilisateur"
+
+msgid "[b]space[/] toggle   [b]enter[/] apply   [b]esc[/] discard"
+msgstr "[b]espace[/] cocher   [b]entrée[/] appliquer   [b]échap[/] abandonner"
+
+msgid "[b]type[/] to search   [b]enter[/] choose   [b]esc[/] back"
+msgstr "[b]tapez[/] pour chercher   [b]entrée[/] choisir   [b]échap[/] retour"
+
+msgid "[b]↑↓[/] move   [b]enter[/] open   [b]esc[/] back   [b]q[/] quit"
+msgstr "[b]↑↓[/] naviguer   [b]entrée[/] ouvrir   [b]échap[/] retour   [b]q[/] quitter"
+
+msgid "Current"
+msgstr "Actuel"
+
+msgid "installer"
+msgstr "installateur"
+
+msgid "dry run"
+msgstr "simulation"
+
+msgid "root"
+msgstr "root"
+
+msgid "kept"
+msgstr "conservé"
+
+msgid "No partitions."
+msgstr "Aucune partition."
+
+msgid "Everything on this disk will be erased."
+msgstr "Tout le contenu de ce disque sera effacé."
+
+msgid "Missing: {}"
+msgstr "Manque : {}"
+
+msgid "Ready to install."
+msgstr "Prêt à installer."
+
+msgid "Regions"
+msgstr "Régions"
+
+msgid "Other"
+msgstr "Autres"
+
+msgid "Suggested"
+msgstr "Suggérés"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Type to filter"
+msgstr "Tapez pour filtrer"
+
+msgid "q Quit · esc Back"
+msgstr "q Quitter · échap Retour"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "set"
+msgstr "défini"
+
+msgid "not set"
+msgstr "non défini"
+
+msgid "not defined"
+msgstr "non défini"
+
+msgid "none (current list)"
+msgstr "aucun (liste actuelle)"
+
+msgid "Installer language"
+msgstr "Langue de l'installateur"
+
+msgid "Language of this interface."
+msgstr "Langue de cette interface."
+
+msgid "System language"
+msgstr "Langue du système"
+
+msgid "Locale of the installed system. Type to filter."
+msgstr "Paramètres régionaux du système installé. Tapez pour filtrer."
+
+msgid "Keyboard"
+msgstr "Clavier"
+
+msgid "Keyboard layout. Type to filter."
+msgstr "Disposition du clavier. Tapez pour filtrer."
+
+msgid "Mirrors"
+msgstr "Miroirs"
+
+msgid "Pacman mirror countries. Enter toggles. With none, the current list is used."
+msgstr "Pays des miroirs pacman. Entrée coche. Sans choix, la liste actuelle est utilisée."
+
+msgid "Disk"
+msgstr "Disque"
+
+msgid "Mode, device, filesystem and encryption."
+msgstr "Mode, périphérique, système de fichiers et chiffrement."
+
+msgid "Timezone"
+msgstr "Fuseau horaire"
+
+msgid "Pick a region then a city, or type to search all."
+msgstr "Choisissez région puis ville, ou tapez pour tout chercher."
+
+msgid "Network"
+msgstr "Réseau"
+
+msgid "Network backend to install and enable."
+msgstr "Backend réseau à installer et activer."
+
+msgid "User"
+msgstr "Utilisateur"
+
+msgid "Name, password and sudo access."
+msgstr "Nom, mot de passe et accès sudo."
+
+msgid "Hostname"
+msgstr "Nom de l'ordinateur"
+
+msgid "Lowercase letters, digits and hyphen."
+msgstr "Lettres minuscules, chiffres et trait d'union."
+
+msgid "System"
+msgstr "Système"
+
+msgid "GPU, interface, kernel, bootloader and options."
+msgstr "GPU, interface, noyau, chargeur d'amorçage et options."
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Automatic erases the whole disk. Manual uses existing partitions."
+msgstr "Automatique efface tout le disque. Manuel utilise les partitions existantes."
+
+msgid "Automatic (erases the disk)"
+msgstr "Automatique (efface le disque)"
+
+msgid "Device"
+msgstr "Périphérique"
+
+msgid "Disk to be erased (automatic mode)."
+msgstr "Disque à effacer (mode automatique)."
+
+msgid "Root partition"
+msgstr "Partition racine"
+
+msgid "Partition used as /. Manual mode only."
+msgstr "Partition utilisée comme /. Mode manuel seulement."
+
+msgid "EFI partition"
+msgstr "Partition EFI"
+
+msgid "Existing EFI partition. Manual mode only."
+msgstr "Partition EFI existante. Mode manuel seulement."
+
+msgid "Format root"
+msgstr "Formater la racine"
+
+msgid "Erases the chosen root partition. Manual mode only."
+msgstr "Efface la partition racine choisie. Mode manuel seulement."
+
+msgid "Filesystem"
+msgstr "Système de fichiers"
+
+msgid "ext4 is the default. btrfs creates @ and @home subvolumes."
+msgstr "ext4 par défaut. btrfs crée les sous-volumes @ et @home."
+
+msgid "Encryption"
+msgstr "Chiffrement"
+
+msgid "Encrypts root with LUKS2. Off by default."
+msgstr "Chiffre la racine avec LUKS2. Désactivé par défaut."
+
+msgid "Encryption password"
+msgstr "Mot de passe de chiffrement"
+
+msgid "Asked when the computer starts."
+msgstr "Demandé au démarrage de l'ordinateur."
+
+msgid "zram swap"
+msgstr "Swap zram"
+
+msgid "Compressed swap in memory."
+msgstr "Swap compressé en mémoire."
+
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+msgid "Lowercase letters, digits, _ and -."
+msgstr "Lettres minuscules, chiffres, _ et -."
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "User password, typed twice."
+msgstr "Mot de passe de l'utilisateur, saisi deux fois."
+
+msgid "Sudo access"
+msgstr "Accès sudo"
+
+msgid "Adds the user to the wheel group."
+msgstr "Ajoute l'utilisateur au groupe wheel."
+
+msgid "GPU driver"
+msgstr "Pilote graphique"
+
+msgid "Automatic detects the GPU and picks the best driver."
+msgstr "Automatique détecte la carte et choisit le meilleur pilote."
+
+msgid "Automatic (detected)"
+msgstr "Automatique (détecté)"
+
+msgid "Open source (detected)"
+msgstr "Open source (détecté)"
+
+msgid "Virtual machine"
+msgstr "Machine virtuelle"
+
+msgid "No driver"
+msgstr "Aucun pilote"
+
+msgid "Graphical interface"
+msgstr "Interface graphique"
+
+msgid "None (console only)"
+msgstr "Aucune (console seule)"
+
+msgid "invalid graphical interface: {}"
+msgstr "interface graphique non valide : {}"
+
+msgid "Copy Lume"
+msgstr "Copier Lume"
+
+msgid "Install Lume"
+msgstr "Installer Lume"
+
+msgid "Enable the login screen"
+msgstr "Activer l'écran de connexion"
+
+msgid "None (phase 1)"
+msgstr "Aucune (phase 1)"
+
+msgid "Zen is the gaming default. LTS favours stability."
+msgstr "Zen est le choix pour le jeu. LTS privilégie la stabilité."
+
+msgid "GRUB detects other systems (dual boot) with os-prober."
+msgstr "GRUB détecte d'autres systèmes (double amorçage) avec os-prober."
+
+msgid "Game mode"
+msgstr "Mode jeu"
+
+msgid "Installs gamemode and tunes vm.max_map_count. No Proton or Wine."
+msgstr "Installe gamemode et règle vm.max_map_count. Ni Proton ni Wine."
+
+msgid "Windows compatibility"
+msgstr "Compatibilité Windows"
+
+msgid "Installs Wine and winetricks to open .exe files."
+msgstr "Installe Wine et winetricks pour ouvrir les fichiers .exe."
+
+msgid "Unlocks amdgpu clocks and fan control and installs CoreCtrl with autostart."
+msgstr "Déverrouille fréquences et ventilateurs amdgpu et installe CoreCtrl au démarrage."
+
+msgid "Unlock amdgpu tuning"
+msgstr "Déverrouiller les réglages amdgpu"
+
+msgid "Taken before and after each update. Requires the btrfs filesystem."
+msgstr "Pris avant et après chaque mise à jour. Nécessite btrfs."
+
+msgid "Extra packages"
+msgstr "Paquets supplémentaires"
+
+msgid "Names separated by spaces."
+msgstr "Noms séparés par des espaces."
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Review the configuration and start installing."
+msgstr "Vérifiez la configuration et lancez l'installation."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Quit without installing."
+msgstr "Quitter sans installer."
+
+msgid "Repeat the password"
+msgstr "Répétez le mot de passe"
+
+msgid "Passwords do not match."
+msgstr "Les mots de passe diffèrent."
+
+msgid "Run as root (or use --dry-run to simulate)."
+msgstr "Lancez en root (ou utilisez --dry-run pour simuler)."
+
+msgid "Booted in BIOS mode. Only UEFI is supported for now."
+msgstr "Démarré en mode BIOS. Seul l'UEFI est pris en charge pour l'instant."
+
+msgid "Incomplete configuration: {}"
+msgstr "Configuration incomplète : {}"
+
+msgid "Enter confirms · Esc cancels"
+msgstr "Entrée confirme · Échap annule"
+
+msgid "Installation summary"
+msgstr "Résumé de l'installation"
+
+msgid "Everything on {} will be erased."
+msgstr "Tout sur {} sera effacé."
+
+msgid "These partitions will be formatted: {}"
+msgstr "Ces partitions seront formatées : {}"
+
+msgid "No partition will be formatted."
+msgstr "Aucune partition ne sera formatée."
+
+msgid "Confirm and install"
+msgstr "Confirmer et installer"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Preparing..."
+msgstr "Préparation..."
+
+msgid "Reboot"
+msgstr "Redémarrer"
+
+msgid "Quit"
+msgstr "Quitter"
+
+msgid "Retrying: {}"
+msgstr "Nouvel essai : {}"
+
+msgid "Failed: {}"
+msgstr "Échec : {}"
+
+msgid "ERROR: {}"
+msgstr "ERREUR : {}"
+
+msgid "Full log: {}"
+msgstr "Journal complet : {}"
+
+msgid "Installation finished."
+msgstr "Installation terminée."
+
+msgid "Simulation finished."
+msgstr "Simulation terminée."
+
+msgid "{}: attempt {}"
+msgstr "{} : essai {}"
+
+msgid "{} (exit code {})"
+msgstr "{} (code de sortie {})"
+
+msgid "Wipe disk signatures"
+msgstr "Effacer les signatures du disque"
+
+msgid "Create GPT table"
+msgstr "Créer la table GPT"
+
+msgid "Create EFI partition"
+msgstr "Créer la partition EFI"
+
+msgid "Create root partition"
+msgstr "Créer la partition racine"
+
+msgid "Reload partition table"
+msgstr "Recharger la table des partitions"
+
+msgid "Format EFI"
+msgstr "Formater l'EFI"
+
+msgid "Create encrypted volume (LUKS2)"
+msgstr "Créer le volume chiffré (LUKS2)"
+
+msgid "Open encrypted volume"
+msgstr "Ouvrir le volume chiffré"
+
+msgid "Read encrypted volume UUID"
+msgstr "Lire l'UUID du volume chiffré"
+
+msgid "Format root ({})"
+msgstr "Formater la racine ({})"
+
+msgid "Read root UUID"
+msgstr "Lire l'UUID de la racine"
+
+msgid "Mount root to create subvolumes"
+msgstr "Monter la racine pour créer les sous-volumes"
+
+msgid "Create subvolume @"
+msgstr "Créer le sous-volume @"
+
+msgid "Create subvolume @home"
+msgstr "Créer le sous-volume @home"
+
+msgid "Unmount temporary root"
+msgstr "Démonter la racine temporaire"
+
+msgid "Mount subvolume @"
+msgstr "Monter le sous-volume @"
+
+msgid "Mount subvolume @home"
+msgstr "Monter le sous-volume @home"
+
+msgid "Mount root"
+msgstr "Monter la racine"
+
+msgid "Mount EFI"
+msgstr "Monter l'EFI"
+
+msgid "invalid browser: {}"
+msgstr "navigateur non valide : {}"
+
+msgid "Web browser"
+msgstr "Navigateur web"
+
+msgid "Installed from the official repositories."
+msgstr "Installé depuis les dépôts officiels."
+
+msgid "Text editor"
+msgstr "Éditeur de texte"
+
+msgid "Kate and KWrite."
+msgstr "Kate et KWrite."
+
+msgid "Image viewer"
+msgstr "Visionneuse d'images"
+
+msgid "Gwenview."
+msgstr "Gwenview."
+
+msgid "PDF reader"
+msgstr "Lecteur PDF"
+
+msgid "Okular."
+msgstr "Okular."
+
+msgid "Archive manager"
+msgstr "Gestionnaire d'archives"
+
+msgid "Ark, for zip and other compressed files."
+msgstr "Ark, pour le zip et les autres fichiers compressés."
+
+msgid "Install reflector"
+msgstr "Installer reflector"
+
+msgid "Sort mirrors ({})"
+msgstr "Trier les miroirs ({})"
+
+msgid "Install base system"
+msgstr "Installer le système de base"
+
+msgid "Generate fstab"
+msgstr "Générer fstab"
+
+msgid "Configure crypttab"
+msgstr "Configurer crypttab"
+
+msgid "Adjust initramfs hooks"
+msgstr "Ajuster les hooks de l'initramfs"
+
+msgid "Build initramfs"
+msgstr "Générer l'initramfs"
+
+msgid "Set timezone"
+msgstr "Définir le fuseau horaire"
+
+msgid "Sync clock"
+msgstr "Synchroniser l'horloge"
+
+msgid "Write locales"
+msgstr "Écrire les paramètres régionaux"
+
+msgid "Generate locales"
+msgstr "Générer les langues"
+
+msgid "Set language and keyboard"
+msgstr "Définir la langue et le clavier"
+
+msgid "Set hostname"
+msgstr "Définir le nom de l'ordinateur"
+
+msgid "Create user"
+msgstr "Créer l'utilisateur"
+
+msgid "Set user password"
+msgstr "Définir le mot de passe de l'utilisateur"
+
+msgid "Allow sudo for the wheel group"
+msgstr "Autoriser sudo au groupe wheel"
+
+msgid "Enable NetworkManager"
+msgstr "Activer NetworkManager"
+
+msgid "Enable systemd-networkd"
+msgstr "Activer systemd-networkd"
+
+msgid "Enable time sync"
+msgstr "Activer la synchronisation de l'heure"
+
+msgid "Configure zram swap"
+msgstr "Configurer le swap zram"
+
+msgid "Configure CoreCtrl (polkit and autostart)"
+msgstr "Configurer CoreCtrl (polkit et démarrage)"
+
+msgid "Apply game mode tweaks"
+msgstr "Appliquer les réglages du mode jeu"
+
+msgid "Create snapper configuration"
+msgstr "Créer la configuration snapper"
+
+msgid "Limit kept snapshots"
+msgstr "Limiter les instantanés conservés"
+
+msgid "Enable snapshot cleanup"
+msgstr "Activer le nettoyage des instantanés"
+
+msgid "Disable hourly snapshots"
+msgstr "Désactiver les instantanés horaires"
+
+msgid "Copy Zzzyra components"
+msgstr "Copier les composants Zzzyra"
+
+msgid "Install Zzzyra components"
+msgstr "Installer les composants Zzzyra"
+
+msgid "Install systemd-boot"
+msgstr "Installer systemd-boot"
+
+msgid "Create boot entry"
+msgstr "Créer l'entrée d'amorçage"
+
+msgid "Configure GRUB"
+msgstr "Configurer GRUB"
+
+msgid "Install GRUB"
+msgstr "Installer GRUB"
+
+msgid "Generate GRUB configuration"
+msgstr "Générer la configuration GRUB"
+
+msgid "Keep the installation log"
+msgstr "Conserver le journal d'installation"
+
+msgid "Unmount partitions"
+msgstr "Démonter les partitions"
+
+msgid "Close encrypted volume"
+msgstr "Fermer le volume chiffré"
+
+msgid "invalid language: {}"
+msgstr "langue non valide : {}"
+
+msgid "invalid keyboard: {}"
+msgstr "clavier non valide : {}"
+
+msgid "invalid mirror: {}"
+msgstr "miroir non valide : {}"
+
+msgid "invalid timezone: {}"
+msgstr "fuseau horaire non valide : {}"
+
+msgid "invalid hostname"
+msgstr "nom d'ordinateur non valide"
+
+msgid "invalid username"
+msgstr "nom d'utilisateur non valide"
+
+msgid "invalid kernel: {}"
+msgstr "noyau non valide : {}"
+
+msgid "invalid bootloader: {}"
+msgstr "chargeur d'amorçage non valide : {}"
+
+msgid "invalid network: {}"
+msgstr "réseau non valide : {}"
+
+msgid "invalid GPU driver: {}"
+msgstr "pilote graphique non valide : {}"
+
+msgid "invalid package: {}"
+msgstr "paquet non valide : {}"
+
+msgid "invalid disk mode: {}"
+msgstr "mode de disque non valide : {}"
+
+msgid "invalid filesystem: {}"
+msgstr "système de fichiers non valide : {}"
+
+msgid "choose the disk"
+msgstr "choisissez le disque"
+
+msgid "choose the root and EFI partitions"
+msgstr "choisissez les partitions racine et EFI"
+
+msgid "root and EFI cannot be the same partition"
+msgstr "la racine et l'EFI ne peuvent pas être la même partition"
+
+msgid "encryption requires formatting root"
+msgstr "le chiffrement impose de formater la racine"
+
+msgid "snapshots require btrfs"
+msgstr "les instantanés nécessitent btrfs"
+
+msgid "set the user password"
+msgstr "définissez le mot de passe de l'utilisateur"
+
+msgid "set the encryption password"
+msgstr "définissez le mot de passe de chiffrement"
+
+msgid "the EFI partition has {} MiB free and needs {} MiB"
+msgstr "la partition EFI a {} Mio libres et en demande {}"
+
+msgid "Mount this system's folder on the EFI partition"
+msgstr "Monter le dossier de ce système sur la partition EFI"
+
+msgid "Adjust fstab for the shared EFI partition"
+msgstr "Adapter fstab à la partition EFI partagée"
+
+msgid "Another Linux uses this EFI partition: Zzzyra gets its own folder on it."
+msgstr "Un autre Linux utilise cette partition EFI : Zzzyra y aura son propre dossier."
+
+msgid "Free the console for the login screen"
+msgstr "Libérer la console pour l’écran de connexion"
+
+msgid "Lume is the Zzzyra desktop, with the Ly login screen."
+msgstr "Lume est le bureau de Zzzyra, avec l’écran de connexion Ly."
+
+msgid "Create swap subvolume"
+msgstr "Créer le sous-volume de swap"
+
+msgid "{} cannot be used as an installation target"
+msgstr "{} ne peut pas servir de destination d’installation"

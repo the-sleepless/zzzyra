@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+key=/usr/share/zzzyra/zzzyra.gpg
+url=${ZZZYRA_RELEASE_URL:-https://github.com/the-sleepless/zzzyra/releases/latest/download}
+
+die() {
+    echo "zzzyra-update: $*" >&2
+    exit 1
+}
+
+[[ $EUID -eq 0 ]] || exec sudo -- "$0" "$@"
+[[ -f $key ]] || die "updates are not available in this version yet."
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+fetch() {
+    curl -fsSL -o "$tmp/$1" "$url/$1" || die "could not download $1."
+}
+
+names=(zzzyra-system)
+pacman -Qq lume >/dev/null 2>&1 && names+=(lume)
+
+updates=()
+files=()
+for name in "${names[@]}"; do
+    pkg=$name.pkg.tar.zst
+    fetch "$pkg"
+    fetch "$pkg.sig"
+    gpgv --keyring "$key" "$tmp/$pkg.sig" "$tmp/$pkg" 2>/dev/null || die "invalid signature on $pkg. Nothing was installed."
+
+    read -r found new < <(pacman -Qp "$tmp/$pkg")
+    [[ $found == "$name" ]] || die "the downloaded package is not $name."
+    read -r _ current < <(pacman -Q "$name")
+
+    if (($(vercmp "$new" "$current") > 0)); then
+        updates+=("$name $current -> $new")
+        files+=("$pkg $name-$new.pkg.tar.zst")
+    fi
+done
+
+if ((${#updates[@]} == 0)); then
+    echo "The system is already up to date."
+    exit 0
+fi
+
+fetch notes.md
+printf 'New version: %s\n' "${updates[@]}"
+echo
+tr -d '\000-\010\013-\037\177' <"$tmp/notes.md"
+echo
+if [[ -n $(pacman -Quq 2>/dev/null) ]]; then
+    echo "Other packages are waiting to be updated. Run sudo pacman -Syu first."
+    echo
+fi
+read -rp "Install? [y/N] " answer
+[[ $answer == [yY]* ]] || exit 0
+
+cached=()
+for entry in "${files[@]}"; do
+    read -r pkg target <<<"$entry"
+    install -m644 "$tmp/$pkg" "/var/cache/pacman/pkg/$target"
+    cached+=("/var/cache/pacman/pkg/$target")
+done
+pacman -U --noconfirm "${cached[@]}" || die "failed. If a package is missing, run sudo pacman -Syu and try again."
+
+if [[ " ${updates[*]} " == *" lume "* ]]; then
+    echo "Sign out to start the new version of Lume."
+fi

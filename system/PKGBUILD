@@ -1,0 +1,32 @@
+pkgname=zzzyra-system
+pkgver=0.1.0
+pkgrel=3
+pkgdesc="Zzzyra system components"
+arch=(any)
+url="https://github.com/the-sleepless/zzzyra"
+license=(GPL-3.0-or-later)
+depends=(bash curl gnupg pacman)
+install=zzzyra-system.install
+_sleepaur=3.1.9
+source=(zzzyra-update "sleep-aur-$_sleepaur.tar.gz::https://github.com/the-sleepless/sleep-aur/releases/download/v$_sleepaur/sleep-aur.tar.gz")
+noextract=("sleep-aur-$_sleepaur.tar.gz")
+sha256sums=(SKIP e33ab807ab72ae76254075015fe04b8d0e658e44320e31dffd282ba60c7d9ecb)
+
+package() {
+    install -Dm755 zzzyra-update "$pkgdir/usr/bin/zzzyra-update"
+    for notice in LICENSE TERMS.md PRIVACY.md; do
+        install -Dm644 "$startdir/../$notice" "$pkgdir/usr/share/licenses/$pkgname/$notice"
+    done
+
+    install -d "$pkgdir/usr/lib/sleep-aur" "$pkgdir/usr/lib/zzzyra"
+    bsdtar --no-same-owner -xf "sleep-aur-$_sleepaur.tar.gz" -C "$pkgdir/usr/lib/sleep-aur"
+    printf '#!/bin/sh\nexec /usr/lib/sleep-aur/sleep-aur "$@"\n' >"$pkgdir/usr/bin/sleep-aur"
+    chmod 755 "$pkgdir/usr/bin/sleep-aur"
+
+    printf '%s\n' 'NAME="Zzzyra"' 'PRETTY_NAME="Zzzyra"' 'ID=zzzyra' 'ID_LIKE=arch' 'BUILD_ID=rolling' \
+        "VERSION_ID=$pkgver" 'ANSI_COLOR="38;2;157;180;255"' >"$pkgdir/usr/lib/zzzyra/os-release"
+
+    if [[ -f $startdir/zzzyra.gpg ]]; then
+        install -Dm644 "$startdir/zzzyra.gpg" "$pkgdir/usr/share/zzzyra/zzzyra.gpg"
+    fi
+}
