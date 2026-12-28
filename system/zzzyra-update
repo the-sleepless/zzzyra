@@ -9,53 +9,199 @@ die() {
     exit 1
 }
 
-[[ $EUID -eq 0 ]] || exec sudo -- "$0" "$@"
-[[ -f $key ]] || die "updates are not available in this version yet."
+usage() {
+    cat <<'EOF'
+usage: zzzyra-update                      show what is new, ask and install
+       zzzyra-update --check              list newer packages: name, installed, new
+       zzzyra-update --install            install without asking
+       zzzyra-update --programs           update programs and kernel without asking
+       zzzyra-update --start zzzyra|programs
+                                          the same two, as system services
+       zzzyra-update --automatic on|off   install every day without asking
+EOF
+}
+
+mode=${1:-ask}
+case $mode in
+ask | --check | --install | --programs) (($# <= 1)) || { usage >&2; exit 2; } ;;
+--automatic) [[ $# -eq 2 && $2 == @(on|off) ]] || { usage >&2; exit 2; } ;;
+--start) [[ $# -eq 2 && $2 == @(zzzyra|programs) ]] || { usage >&2; exit 2; } ;;
+-h | --help) usage; exit 0 ;;
+*) usage >&2; exit 2 ;;
+esac
+
+if [[ $mode != --check && $EUID -ne 0 ]]; then
+    exec sudo -- "$0" "$@"
+fi
+if [[ $mode == --start ]]; then
+    # A service goes on even if the desktop closes in the middle.
+    [[ $2 == zzzyra ]] && unit=zzzyra-update.service || unit=zzzyra-programs.service
+    exec systemctl start "$unit"
+fi
+
+if [[ $mode == --automatic ]]; then
+    [[ $2 == on ]] && action=enable || action=disable
+    exec systemctl "$action" --now zzzyra-update.timer
+fi
+
+# What Lume shows: the last result without a question, and how far it is.
+state=/var/lib/zzzyra/update
+[[ $mode != --programs ]] || state=/var/lib/zzzyra/programs
+progress=/run/zzzyra-update.progress
+publish() {
+    printf '%s\n' "${@:2}" >"$1.new"
+    chmod 644 "$1.new"
+    mv "$1.new" "$1"
+}
+report() {
+    [[ $mode == --install || $mode == --programs ]] || return 0
+    install -d -m755 "${state%/*}"
+    publish "$state" "$@"
+}
+
+# Those the owner holds back in pacman.conf would wait forever.
+outdated() {
+    pacman -Qu 2>/dev/null | sed '/\[ignored\]$/d; s/ .*//' || true
+}
 
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+finished=
+finish() {
+    [[ -n $finished ]] || report failed
+    [[ $EUID -ne 0 ]] || rm -f "$progress"
+    rm -rf "$tmp"
+}
+trap finish EXIT
+
+# Follows what pacman says: half for the downloads, half for the packages.
+follow() {
+    local line total=1 downloaded=0 changed=0 percent=0 said=-1
+    while IFS= read -r line; do
+        printf '%s\n' "$line"
+        case $line in
+        'Packages ('*) line=${line#*\(} total=${line%%\)*} ;;
+        *' downloading...') ((++downloaded)) ;;
+        'installing '* | 'upgrading '* | 'reinstalling '* | 'downgrading '* | 'removing '*) ((++changed)) ;;
+        ':: Running post-transaction hooks'*) changed=$total ;;
+        *) continue ;;
+        esac
+        [[ $total =~ ^[1-9][0-9]*$ ]] || total=1
+        if ((changed > 0)); then
+            percent=$((50 + 45 * changed / total))
+        else
+            percent=$((50 * downloaded / total))
+        fi
+        # Optional packages and replacements are not in the total.
+        ((percent <= 95)) || percent=95
+        ((percent == said)) || publish "$progress" "$percent"
+        said=$percent
+    done
+}
+
+unattended() {
+    local run=(env LC_ALL=C "$@")
+    if [[ -d /run/systemd/system ]]; then
+        run=(systemd-inhibit --what=shutdown:sleep --who=zzzyra-update --why="Installing an update" "${run[@]}")
+    fi
+    "${run[@]}" 2>&1 | follow
+}
+
+if [[ $mode == --programs ]]; then
+    publish "$progress" 0
+    LC_ALL=C pacman -Sy || die "could not reach the mirrors."
+    waiting=$(outdated)
+    if [[ -n $waiting ]]; then
+        unattended pacman -Su --noconfirm || die "pacman could not update. Run sudo pacman -Syu to see why."
+    fi
+    finished=1
+    if grep -qE '^(linux(-zen|-lts|-hardened|-rt|-rt-lts)?|systemd|glibc)$' <<<"$waiting"; then
+        report installed restart
+    elif [[ -n $waiting ]]; then
+        report installed
+    else
+        report current
+    fi
+    exit 0
+fi
+
+[[ -f $key ]] || die "updates are not available in this version yet."
 
 fetch() {
     curl -fsSL -o "$tmp/$1" "$url/$1" || die "could not download $1."
 }
 
+[[ $mode != --install ]] || publish "$progress" 0
+
 names=(zzzyra-system)
 pacman -Qq lume >/dev/null 2>&1 && names+=(lume)
+
+# The packages are downloaded to know their version, so what was found is kept
+# with its signature, which is small and changes with each version.
+cache=${XDG_CACHE_HOME:-${HOME:-/root}/.cache}/zzzyra-update
+known() {
+    [[ $mode == --check ]] && cmp -s "$tmp/$1.sig" "$cache/$1.sig" && cat "$cache/$1.version" 2>/dev/null
+}
 
 updates=()
 files=()
 for name in "${names[@]}"; do
     pkg=$name.pkg.tar.zst
-    fetch "$pkg"
     fetch "$pkg.sig"
-    gpgv --keyring "$key" "$tmp/$pkg.sig" "$tmp/$pkg" 2>/dev/null || die "invalid signature on $pkg. Nothing was installed."
-
-    read -r found new < <(pacman -Qp "$tmp/$pkg")
-    [[ $found == "$name" ]] || die "the downloaded package is not $name."
+    if ! new=$(known "$pkg"); then
+        fetch "$pkg"
+        gpgv --keyring "$key" "$tmp/$pkg.sig" "$tmp/$pkg" 2>/dev/null || die "invalid signature on $pkg. Nothing was installed."
+        read -r found new < <(pacman -Qp "$tmp/$pkg")
+        [[ $found == "$name" ]] || die "the downloaded package is not $name."
+        if [[ $mode == --check ]]; then
+            mkdir -p "$cache"
+            cp "$tmp/$pkg.sig" "$cache/$pkg.sig"
+            echo "$new" >"$cache/$pkg.version"
+        fi
+    fi
     read -r _ current < <(pacman -Q "$name")
 
     if (($(vercmp "$new" "$current") > 0)); then
+        [[ $mode != --check ]] || echo "$name $current $new"
         updates+=("$name $current -> $new")
         files+=("$pkg $name-$new.pkg.tar.zst")
     fi
 done
 
+if [[ $mode == --check ]]; then
+    finished=1
+    exit 0
+fi
+
 if ((${#updates[@]} == 0)); then
+    finished=1
+    report current
     echo "The system is already up to date."
     exit 0
 fi
 
-fetch notes.md
-printf 'New version: %s\n' "${updates[@]}"
-echo
-tr -d '\000-\010\013-\037\177' <"$tmp/notes.md"
-echo
-if [[ -n $(pacman -Quq 2>/dev/null) ]]; then
-    echo "Other packages are waiting to be updated. Run sudo pacman -Syu first."
+waiting=$(outdated)
+if [[ $mode == --install ]]; then
+    # Beside older libraries the new version might not start, and nobody is
+    # looking.
+    if [[ -n $waiting ]]; then
+        finished=1
+        report waiting
+        echo "zzzyra-update: other packages are waiting to be updated. Run sudo pacman -Syu first." >&2
+        exit 3
+    fi
+else
+    fetch notes.md
+    printf 'New version: %s\n' "${updates[@]}"
     echo
+    tr -d '\000-\010\013-\037\177' <"$tmp/notes.md"
+    echo
+    if [[ -n $waiting ]]; then
+        echo "Other packages are waiting to be updated. Run sudo pacman -Syu first."
+        echo
+    fi
+    read -rp "Install? [y/N] " answer
+    [[ $answer == [yY]* ]] || exit 0
 fi
-read -rp "Install? [y/N] " answer
-[[ $answer == [yY]* ]] || exit 0
 
 cached=()
 for entry in "${files[@]}"; do
@@ -63,7 +209,12 @@ for entry in "${files[@]}"; do
     install -m644 "$tmp/$pkg" "/var/cache/pacman/pkg/$target"
     cached+=("/var/cache/pacman/pkg/$target")
 done
-pacman -U --noconfirm "${cached[@]}" || die "failed. If a package is missing, run sudo pacman -Syu and try again."
+run=(pacman -U --noconfirm "${cached[@]}")
+[[ $mode != --install ]] || run=(unattended "${run[@]}")
+"${run[@]}" || die "failed. If a package is missing, run sudo pacman -Syu and try again."
+
+finished=1
+report installed "${updates[@]}"
 
 if [[ " ${updates[*]} " == *" lume "* ]]; then
     echo "Sign out to start the new version of Lume."

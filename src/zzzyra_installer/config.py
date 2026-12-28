@@ -92,6 +92,7 @@ class InstallConfig:
     image_viewer: bool = False
     pdf_viewer: bool = False
     archiver: bool = False
+    flatpak: bool = False
     parallel_downloads: int = 5
     color: bool = True
     interface: str = "none"

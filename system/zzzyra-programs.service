@@ -1,0 +1,8 @@
+[Unit]
+Description=Update of programs and kernel, started in Settings
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zzzyra-update --programs

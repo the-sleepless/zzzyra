@@ -112,7 +112,7 @@ pre { transition: border-color .2s; } .copy:hover pre { border-color: var(--acce
 <header class="wrap">
   <div class="intro">
     <h1>Linux for games, without the <span class="last">extras</span></h1>
-    <p>Zzzyra installs what you choose and nothing else. No bloat, no background services you did not ask for, and its own desktop if you want one.</p>
+    <p>Zzzyra installs only what you choose, with no background services you did not ask for. It has its own desktop, Lume, if you want it.</p>
     <div class="actions">
       <a class="button" href="https://github.com/the-sleepless/zzzyra/releases/latest">Download the ISO</a>
       <a class="button quiet" href="#install">How to install</a>
@@ -128,11 +128,11 @@ pre { transition: border-color .2s; } .copy:hover pre { border-color: var(--acce
   <section>
     <h2>What you get</h2>
     <dl>
-      <dt>Your disk, your way</dt><dd>Automatic or manual partitioning; ext4, btrfs, XFS or F2FS; LUKS encryption; systemd-boot, GRUB, Limine or EFISTUB.</dd>
-      <dt>Built to play</dt><dd>The Zen kernel and zram by default. Game mode and Windows compatibility when you turn them on.</dd>
+      <dt>Disk setup</dt><dd>Automatic or manual partitioning; ext4, btrfs, XFS or F2FS; LUKS encryption; systemd-boot, GRUB, Limine or EFISTUB.</dd>
+      <dt>Games</dt><dd>The Zen kernel and zram by default. Game mode and Windows compatibility when you turn them on.</dd>
       <dt>Signed updates</dt><dd><code>zzzyra-update</code> fetches the system's own packages from signed releases; <code>pacman</code> handles everything else.</dd>
       <dt>AUR included</dt><dd><code>sleep-aur</code>, a small AUR helper you can read from start to end.</dd>
-      <dt>Off until asked</dt><dd>Firewall, snapshots (<code>zzzyra-restore</code> brings one back), optional applications and the rest start turned off.</dd>
+      <dt>Off by default</dt><dd>Firewall, snapshots (<code>zzzyra-restore</code> brings one back), optional applications and the rest start turned off.</dd>
       <dt>Lume, optional</dt><dd>A Wayland desktop written in Rust, made for Zzzyra. <a href="https://the-sleepless.github.io/lume/">See Lume</a>.</dd>
     </dl>
   </section>
@@ -159,7 +159,7 @@ sudo pacman -Syu</code></pre></li>
   <section>
     <h2>Not tested yet</h2>
     <ul>
-      <li>Wi-Fi and AMD tuning options on real hardware.</li>
+      <li>Wi-Fi on real hardware.</li>
       <li>Dual boot with Windows and several monitors.</li>
       <li>Secure Boot is not supported.</li>
     </ul>

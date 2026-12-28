@@ -2,9 +2,7 @@
 
 ## Game mode
 
-- Installer option.
-- Installs GameMode and raises `vm.max_map_count`, without removing features.
-- Does not install Proton or Wine by default.
+An installer option that installs GameMode and raises `vm.max_map_count`. It does not install Proton or Wine.
 
 ## Windows compatibility
 

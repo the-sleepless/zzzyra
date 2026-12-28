@@ -7,7 +7,7 @@
 | `src/zzzyra_installer/` | Text installer (Python, Textual) |
 | `tests/` | Installer tests |
 | `iso/` | Files added to the archiso profile |
-| `system/` | `zzzyra-system` package: `zzzyra-update`, `zzzyra-restore`, the login screen, the console log level and a pinned sleep-aur |
+| `system/` | `zzzyra-system` package: `zzzyra-update` with its services, `zzzyra-restore`, the login screen, the console log level and a pinned sleep-aur |
 | `scripts/` | Package, ISO, test VM and release scripts |
 
 ## Installer
@@ -30,3 +30,13 @@ Interface → `config.py` validates → `plan.py` builds the steps → `executor
 ## Updates
 
 `zzzyra-update` downloads `zzzyra-system` (and `lume`, if installed) from the latest GitHub release and installs only packages signed with the project key. `scripts/release.sh` builds those files.
+
+Settings in Lume uses it without a terminal, with the administrator password (polkit action `org.zzzyra.update`):
+
+| Command | Does |
+|---|---|
+| `--check` | Lists newer packages, as the user. Keeps what it found with the signature, so the packages are downloaded once |
+| `--start zzzyra` or `programs` | Starts the service that installs, which goes on without the session. The services run `--install` and `--programs` |
+| `--automatic on` or `off` | Daily timer, off by default |
+
+`--install` refuses to work while other packages wait to be updated: the new version may need their newer libraries, and nobody is there to decide. Progress is in `/run/zzzyra-update.progress` and results in `/var/lib/zzzyra/`.

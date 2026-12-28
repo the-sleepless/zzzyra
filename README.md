@@ -10,9 +10,7 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 ## Status
 
-Phase 1: installer TUI and boot tests. The installer offers [Lume](https://github.com/the-sleepless/lume) when the ISO carries its package.
-
-0.1.0 Beta 6 is published. Its ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4 and systemd-boot. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
+0.1.0 Beta 9 is published. Its ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4, systemd-boot and Flatpak. The update from Beta 6 was not tested. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
 
 ## Installing
 
@@ -23,6 +21,10 @@ Requirements: a 64-bit PC with UEFI, Secure Boot turned off and an internet conn
 3. Start the computer from the stick and follow the installer. Automatic mode erases the chosen disk: keep a backup.
 
 Screenshots of the desktop are in the [Lume README](https://github.com/the-sleepless/lume#readme).
+
+## Updating
+
+From Beta 9, Settings > Updates in Lume installs new versions of Zzzyra and Lume, and updates the other packages. In a terminal: `sudo zzzyra-update` for the first two, `sudo pacman -Syu` for the rest. Nothing is looked up or installed by itself unless you choose it.
 
 ## Reporting a problem
 
@@ -35,26 +37,14 @@ Open an issue with the bug report form. Attach:
 
 Read the files before attaching them and remove personal data such as usernames and network names.
 
-## Running
-
-Simulate the installer without writing to disk:
+## Development
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/zzzyra-installer --dry-run
 ```
 
-Tests: `.venv/bin/pytest`
-
-Build the ISO (needs `archiso`; asks for sudo) and boot it in a VM (needs `qemu-desktop`):
-
-```bash
-scripts/build-iso.sh
-scripts/test-vm.sh
-scripts/test-vm.sh --installed
-```
-
-For testing, `scripts/build-iso.sh --fast` builds the ISO quicker but larger. Release ISOs are built without it. `scripts/build-iso-fast.sh` does the same, offering to install `archiso` first and clearing the leftovers of a failed build.
+`--dry-run` does not write to disk. `scripts/build-iso.sh` builds the ISO (needs `archiso`; asks for sudo) and `scripts/test-vm.sh` boots it (needs `qemu-desktop`). Tests and the faster builds for them: [docs/testing.md](docs/testing.md).
 
 ## Documentation
 

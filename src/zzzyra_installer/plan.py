@@ -19,7 +19,7 @@ AUDIO_PACKAGES = {
     "pulseaudio": ["pulseaudio", "pulseaudio-alsa"],
 }
 FONT_PACKAGES = ["noto-fonts", "noto-fonts-emoji", "ttf-dejavu", "ttf-liberation"]
-APP_PACKAGES = {"text_editor": "kate", "image_viewer": "gwenview", "pdf_viewer": "okular", "archiver": "ark"}
+APP_PACKAGES = {"text_editor": "kate", "image_viewer": "gwenview", "pdf_viewer": "okular", "archiver": "ark", "flatpak": "flatpak"}
 SYSTEM_PACKAGE = "/usr/local/share/zzzyra/zzzyra-system.pkg.tar.zst"
 CACHED_PACKAGE = "/var/cache/pacman/pkg/zzzyra-system.pkg.tar.zst"
 LUME_PACKAGE = "/usr/local/share/zzzyra/lume.pkg.tar.zst"

@@ -20,7 +20,7 @@ The ISO is also an Arch system: it syncs the clock (NTP) and tests the connectio
 ## On the installed system
 
 - `pacman` and `sleep-aur` talk to the Arch mirrors and the AUR when you ask.
-- `zzzyra-update` talks to GitHub only when you run it.
+- `zzzyra-update` talks to GitHub when you run it or press the button in Settings, and once a day only if you choose to be reminded or to update automatically.
 - NetworkManager checks connectivity at `ping.archlinux.org` (Arch default).
 - Time synchronization (NTP) can be turned off in the installer.
 

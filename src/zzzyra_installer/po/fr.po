@@ -831,6 +831,12 @@ msgstr "Gestionnaire d'archives"
 msgid "Ark, for zip and other compressed files."
 msgstr "Ark, pour le zip et les autres fichiers compressés."
 
+msgid "Flatpak"
+msgstr "Flatpak"
+
+msgid "To install applications from Flathub, such as Sober."
+msgstr "Pour installer des applications de Flathub, comme Sober."
+
 msgid "Install reflector"
 msgstr "Installer reflector"
 
@@ -1014,8 +1020,8 @@ msgstr "Un autre Linux utilise cette partition EFI : Zzzyra y aura son propre do
 msgid "Free the console for the login screen"
 msgstr "Libérer la console pour l’écran de connexion"
 
-msgid "Lume is the Zzzyra desktop, with the Ly login screen."
-msgstr "Lume est le bureau de Zzzyra, avec l’écran de connexion Ly."
+msgid "Lume is the Zzzyra desktop, with the Zzzyra login screen."
+msgstr "Lume est le bureau de Zzzyra, avec l’écran de connexion de Zzzyra."
 
 msgid "Create swap subvolume"
 msgstr "Créer le sous-volume de swap"

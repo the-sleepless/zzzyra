@@ -10,9 +10,7 @@ Open an issue before large changes. Zzzyra stays without bloat: anything heavy o
 
 ## Building and testing
 
-Python 3.11 or newer. The commands are in [docs/testing.md](docs/testing.md).
-
-The installer erases disks: test real runs only in a virtual machine.
+Python 3.11 or newer. The commands are in [docs/testing.md](docs/testing.md). The installer erases disks: test real runs only in a virtual machine.
 
 ## Code and translations
 

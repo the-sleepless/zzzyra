@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Zzzyra update, turned on in Settings
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

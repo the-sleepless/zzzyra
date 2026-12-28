@@ -266,9 +266,9 @@ def test_snapshots_follow_updates_and_are_pruned():
 
 def test_everyday_applications_are_off_until_chosen():
     plain = " ".join(argvs(build_plan(cfg(), SECRETS)))
-    apps = ("firefox", "kate", "gwenview", "okular", "ark")
+    apps = ("firefox", "kate", "gwenview", "okular", "ark", "flatpak")
     assert not any(f" {name} " in f" {plain} " for name in apps)
-    chosen = cfg(browser="firefox", text_editor=True, image_viewer=True, pdf_viewer=True, archiver=True)
+    chosen = cfg(browser="firefox", text_editor=True, image_viewer=True, pdf_viewer=True, archiver=True, flatpak=True)
     words = set(" ".join(argvs(build_plan(chosen, SECRETS))).split())
     assert set(apps) <= words
     assert any("mount --mkdir -o umask=0077" in c for c in argvs(build_plan(cfg(), SECRETS)))

@@ -16,6 +16,8 @@ One test: `.venv/bin/pytest tests/test_plan.py::test_partition_naming`.
 
 ## ISO and installation
 
+For testing, `scripts/build-iso.sh --fast` builds the ISO quicker but larger; release ISOs are built without it. `scripts/build-iso-fast.sh` does the same, offering to install `archiso` first and clearing the leftovers of a failed build.
+
 Installer-only changes do not need a new ISO:
 
 1. `tar -C src -czf build/serve/src.tgz zzzyra_installer` and `python -m http.server 8765 --bind 127.0.0.1` inside `build/serve`.

@@ -18,7 +18,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 
 ## Options
 
-- Language, keyboard, timezone and mirrors are prefilled from the user's location. The installer is in English, Portuguese, Spanish, French or German, following the locale. Each translation is a gettext file in `src/zzzyra_installer/po/`: to add one, copy `pt.po`, add the language to `LANGUAGES` in `i18n.py` and run the tests.
+- Language, keyboard, timezone and mirrors are prefilled from the user's location. The installer is in English, Portuguese, Spanish, French or German, following the locale. Translating: see [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Disk: automatic (erases the disk) or manual (existing partitions, with cfdisk). Floppies, zram, disks under 4 GiB and the installation medium are hidden.
 - Filesystem: ext4 (default), Btrfs, XFS or F2FS.
 - LUKS2 encryption: optional, off by default.
@@ -35,7 +35,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 - Login screen, installed and enabled with Lume: `greetd` running `system/zzzyra-greeter` (configuration in `system/greetd.toml`, applied by a drop-in of `greetd.service`). It asks for a password; Left and Right pick among the accounts of people; F1 powers off and F2 restarts. Kernel messages below "critical" are not written over it or the consoles (`system/zzzyra-console.conf`); `journalctl -k` has them. It starts Lume; `session=<command>` in `/etc/zzzyra/greeter.conf` starts something else.
 - A system installed with Ly moves to it at the next boot after the update (`system/zzzyra-login`). Ly stays installed: `sudo systemctl disable greetd && sudo systemctl enable ly@tty1` goes back.
 - Optional AMD support, game mode and Windows compatibility (see their pages).
-- Applications, all off by default: Bluetooth, printing, power profiles, firewall (ufw or firewalld), fonts, web browser (Firefox or Chromium), Kate (with KWrite), Gwenview, Okular and Ark.
+- Applications, all off by default: Bluetooth, printing, power profiles, firewall (ufw or firewalld), fonts, web browser (Firefox or Chromium), Kate (with KWrite), Gwenview, Okular, Ark and Flatpak (Arch's package comes with Flathub set up).
 - Extra packages: pacman and AUR lists with search; Space toggles and Enter applies.
 - AUR helper: sleep-aur, always installed (see [aur.md](aur.md)).
 - Snapshots (Snapper, Btrfs only): optional. `snap-pac` takes one before and after each pacman transaction and the cleanup timer keeps 10; no hourly snapshots. `zzzyra-restore` (in `zzzyra-system`) lists them and puts the system back in one: `/home` is not touched, the kernels and initramfs on the EFI partition are rebuilt to match, and the system as it was is kept in an `@.before-<date>` subvolume (delete it once satisfied).
@@ -44,7 +44,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 
 - Installing requires ticking the notice in the summary (see [TERMS.md](../TERMS.md)).
 - UEFI only.
-- Installs the `zzzyra-system` package (system name, login screen, `sleep-aur`, `zzzyra-update` and `zzzyra-restore`).
+- Installs the `zzzyra-system` package (see [architecture.md](architecture.md)).
 - The installed system console uses the `lat9w-16` font, which has accented characters.
 - No recovery mode.
 - Basic errors are handled automatically: steps are retried and optional ones become warnings.
