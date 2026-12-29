@@ -1,6 +1,6 @@
 pkgname=zzzyra-system
 pkgver=0.1.0
-pkgrel=12
+pkgrel=13
 pkgdesc="Zzzyra system components"
 arch=(any)
 url="https://github.com/the-sleepless/zzzyra"
@@ -8,11 +8,11 @@ license=(GPL-3.0-or-later)
 depends=(bash curl gnupg pacman greetd python)
 install=zzzyra-system.install
 backup=(etc/pam.d/zzzyra-greetd)
-_sleepaur=3.1.9
+_sleepaur=3.2.0
 source=(zzzyra-update zzzyra-update.service zzzyra-update.timer zzzyra-programs.service org.zzzyra.update.policy zzzyra-restore zzzyra-greeter greetd.toml greetd-zzzyra.conf zzzyra-greeter.tmpfiles
     zzzyra-login zzzyra-login.hook greetd-pam zzzyra-console.conf "sleep-aur-$_sleepaur.tar.gz::https://github.com/the-sleepless/sleep-aur/releases/download/v$_sleepaur/sleep-aur.tar.gz")
 noextract=("sleep-aur-$_sleepaur.tar.gz")
-sha256sums=(SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP e33ab807ab72ae76254075015fe04b8d0e658e44320e31dffd282ba60c7d9ecb)
+sha256sums=(SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP 294385927864680937b3150c9094a718ff3cf7248862d140f31b5b6cdeaad690)
 
 package() {
     install -Dm755 zzzyra-update "$pkgdir/usr/bin/zzzyra-update"
