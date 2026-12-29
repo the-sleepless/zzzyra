@@ -22,6 +22,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 - Disk: automatic (erases the disk) or manual (existing partitions, with cfdisk). Floppies, zram, disks under 4 GiB and the installation medium are hidden.
 - Filesystem: ext4 (default), Btrfs, XFS or F2FS.
 - LUKS2 encryption: optional, off by default.
+- Separate `/home`: optional, off by default; not together with encryption. In automatic mode the root and EFI sizes are chosen.
 - Swap: zram (default), partition, file or none. On Btrfs the file has its own subvolume, so snapshots keep working.
 - Network: NetworkManager (default) or systemd-networkd, Wi-Fi and NTP. With systemd-networkd, wired network uses DHCP and DNS goes through systemd-resolved.
 - User and password created by the user, with options for sudo, root password and extra users.
@@ -31,6 +32,7 @@ Installer language, system language, keyboard, timezone and mirrors; Disk, Netwo
 - In manual mode, an EFI partition that already holds another Linux's kernels is shared: it is mounted at `/efi` and a folder of it, `zzzyra/<id>`, at `/boot`, so nothing of the other system is overwritten. Too little free space stops the installation before anything is written.
 - Every bootloader also gets the file the firmware tries when it has lost the boot entry (`EFI/BOOT/BOOTX64.EFI`). Another system's file there is never overwritten; a unified image left by an earlier Zzzyra is replaced, except on a shared EFI partition, where that system is still installed.
 - GPU driver: detected and preselected (see [gpu-amd.md](gpu-amd.md)).
+- pacman: multilib repository (off by default), parallel downloads (5) and colored output (on).
 - Graphical interface: Lume, selected by default when the ISO carries its package, or none (console only).
 - Login screen, installed and enabled with Lume: `greetd` running `system/zzzyra-greeter` (configuration in `system/greetd.toml`, applied by a drop-in of `greetd.service`). It asks for a password; Left and Right pick among the accounts of people; F1 powers off and F2 restarts. Kernel messages below "critical" are not written over it or the consoles (`system/zzzyra-console.conf`); `journalctl -k` has them. It starts Lume; `session=<command>` in `/etc/zzzyra/greeter.conf` starts something else.
 - A system installed with Ly moves to it at the next boot after the update (`system/zzzyra-login`). Ly stays installed: `sudo systemctl disable greetd && sudo systemctl enable ly@tty1` goes back.

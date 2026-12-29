@@ -143,6 +143,8 @@ def test_multiple_kernels_and_extra_users():
     commands = argvs(plan)
     assert any(" linux-zen linux-lts" in c for c in commands)
     assert "arch-chroot /mnt useradd -m -G wheel bia" in commands
+    game = argvs(build_plan(cfg(game_mode=True), SECRETS))
+    assert any("useradd -m -G wheel,gamemode " in c for c in game)
     stdins = [s.stdin for s in plan if s.stdin]
     assert "bia:b\n" in stdins and "root:c\n" in stdins
 

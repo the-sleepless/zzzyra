@@ -2,7 +2,7 @@
 
 ## Game mode
 
-An installer option that installs GameMode and raises `vm.max_map_count`. It does not install Proton or Wine.
+An installer option that installs GameMode and raises `vm.max_map_count`. Every user is added to the `gamemode` group, without which GameMode cannot change the CPU governor or process priority. It does not install Proton or Wine.
 
 ## Windows compatibility
 

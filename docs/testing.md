@@ -20,7 +20,7 @@ For testing, `scripts/build-iso.sh --fast` builds the ISO quicker but larger; re
 
 Installer-only changes do not need a new ISO:
 
-1. `tar -C src -czf build/serve/src.tgz zzzyra_installer` and `python -m http.server 8765 --bind 127.0.0.1` inside `build/serve`.
+1. `mkdir -p build/serve`, `tar -C src -czf build/serve/src.tgz zzzyra_installer` and `python -m http.server 8765 --bind 127.0.0.1` inside `build/serve`.
 2. In the VM: quit the installer with `q`, `loadkeys us`, `curl -s 10.0.2.2:8765/src.tgz | tar xz -C /usr/local/lib/zzzyra` and open `zzzyra-installer` (with `--config` to start prefilled).
 
 `scripts/test-vm.sh` boots the newest ISO with the disk `build/vm/disk.raw`, creating it if missing; `--installed` boots that disk.

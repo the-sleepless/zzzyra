@@ -729,7 +729,9 @@ def build_plan(
     accounts = [(cfg.username, cfg.sudo, secrets.user_password)]
     accounts += [(u.name, u.sudo, p) for u, p in zip(cfg.extra_users, secrets.extra_passwords)]
     for name, sudo, password in accounts:
-        groups = ["-G", "wheel"] if sudo else []
+        # GameMode's polkit rule and nice limit only apply to its group.
+        member_of = [g for g, wanted in (("wheel", sudo), ("gamemode", cfg.game_mode)) if wanted]
+        groups = ["-G", ",".join(member_of)] if member_of else []
         steps += [
             Step(tr("Create user {}").format(name), chroot("useradd", "-m", *groups, name)),
             Step(tr("Set password for {}").format(name), chroot("chpasswd"), stdin=f"{name}:{password}\n", secret=True),
