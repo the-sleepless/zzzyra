@@ -10,7 +10,7 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 ## Status
 
-0.1.0 Beta 9 is published. Its ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4, systemd-boot and Flatpak. The update from Beta 6 was not tested. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
+0.1.0 Beta 12 is published. It updates only Lume, so its ISO is the one of Beta 11. That ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4, systemd-boot, Flatpak and game mode. The update from Beta 9 was not tested. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
 
 ## Installing
 
@@ -44,7 +44,7 @@ python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/zzzyra-installer --dry-run
 ```
 
-`--dry-run` does not write to disk. `scripts/build-iso.sh` builds the ISO (needs `archiso`; asks for sudo) and `scripts/test-vm.sh` boots it (needs `qemu-desktop`). Tests and the faster builds for them: [docs/testing.md](docs/testing.md).
+`--dry-run` does not write to disk. Tests, the ISO build and the test VM: [docs/testing.md](docs/testing.md).
 
 ## Documentation
 

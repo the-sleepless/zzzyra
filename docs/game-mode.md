@@ -7,5 +7,5 @@ An installer option that installs GameMode and raises `vm.max_map_count`. Every 
 ## Windows compatibility
 
 - Installer option that installs Wine, Wine Mono, Wine Gecko and Winetricks.
-- Planned: Proton and opening .exe files with a double click.
+- It does not include Proton.
 - Windows itself is not included.

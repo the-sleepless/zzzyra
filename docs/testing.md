@@ -16,7 +16,7 @@ One test: `.venv/bin/pytest tests/test_plan.py::test_partition_naming`.
 
 ## ISO and installation
 
-For testing, `scripts/build-iso.sh --fast` builds the ISO quicker but larger; release ISOs are built without it. `scripts/build-iso-fast.sh` does the same, offering to install `archiso` first and clearing the leftovers of a failed build.
+`scripts/build-iso.sh` builds the ISO (needs `archiso`; asks for sudo). For testing, `scripts/build-iso.sh --fast` builds it quicker but larger; release ISOs are built without it. `scripts/build-iso-fast.sh` does the same, offering to install `archiso` first and clearing the leftovers of a failed build.
 
 Installer-only changes do not need a new ISO:
 
