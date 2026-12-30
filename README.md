@@ -10,7 +10,7 @@ Arch-based Linux system focused on gaming and performance, without bloat. This r
 
 ## Status
 
-0.1.0 Beta 13 is published. It updates only Lume, so its ISO is the one of Beta 11. That ISO installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4, systemd-boot, Flatpak and game mode. The update from Beta 9 was not tested. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
+0.1.0 Beta 14 is published, with a new ISO. It installed and signed in to Lume in a virtual machine (UEFI), with automatic disk, ext4 and systemd-boot. Flatpak and game mode were last installed with the Beta 11 ISO. Btrfs, LUKS, the four bootloaders and snapshot restore (systemd-boot, and Limine on LUKS) were tested with earlier ISOs. It was not installed on real hardware.
 
 ## Installing
 
